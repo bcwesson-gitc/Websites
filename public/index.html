@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Wesson Group — Brand &amp; Web Package</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1F2347; --navy-deep: #0E1125;
+  --gold: #C9A35A; --gold-deep: #A8853F;
+  --red: #B23621;
+  --paper: #FAF7F0; --cream: #F5F1E8; --bone: #E8E2D1;
+  --stone: #8A8578; --graphite: #3A3A42;
+  --line: rgba(31,35,71,0.12);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Inter", -apple-system, sans-serif;
+  --mono: "JetBrains Mono", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--paper); color: var(--navy-deep); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+
+.topbar {
+  background: var(--navy-deep);
+  color: rgba(245,241,232,0.7);
+  padding: 14px 56px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  border-bottom: 1px solid rgba(201,163,90,0.3);
+}
+.topbar .lbl { color: var(--gold); }
+.topbar .meta { color: rgba(245,241,232,0.45); }
+
+.hero { padding: 80px 56px 64px; border-bottom: 1px solid var(--line); }
+.hero .eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 24px; display: flex; gap: 14px; align-items: center; }
+.hero .eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: 72px; line-height: 0.98; letter-spacing: -0.015em; color: var(--navy); margin: 0 0 28px; }
+.hero h1 em { font-style: italic; color: var(--gold-deep); }
+.hero p { font-size: 17px; line-height: 1.65; color: var(--graphite); max-width: 640px; margin: 0; }
+
+.section { padding: 72px 56px; border-bottom: 1px solid var(--line); }
+.section-hd { display: flex; align-items: baseline; gap: 24px; margin-bottom: 40px; }
+.section-hd .num { font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; color: var(--gold-deep); text-transform: uppercase; padding-top: 18px; border-top: 1px solid var(--gold); width: 100px; }
+.section-hd h2 { font-family: var(--serif); font-weight: 400; font-size: 44px; letter-spacing: -0.01em; color: var(--navy); margin: 0; }
+.section-hd h2 em { font-style: italic; color: var(--gold-deep); }
+
+.grid { display: grid; gap: 2px; background: var(--line); border: 1px solid var(--line); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+.card {
+  background: var(--paper);
+  padding: 36px 32px 32px;
+  display: flex; flex-direction: column; gap: 10px;
+  min-height: 220px;
+  transition: background .2s;
+  position: relative;
+}
+.card:hover { background: #fff; }
+.card .n { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-deep); }
+.card.red-theme .n { color: var(--red); }
+.card h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; color: var(--navy); margin: 0; letter-spacing: -0.008em; }
+.card.red-theme h3 { font-family: var(--sans); font-weight: 700; font-size: 20px; text-transform: uppercase; color: #2F2A27; letter-spacing: -0.005em; }
+.card .sub { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--stone); }
+.card p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--graphite); }
+.card .go {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--navy);
+}
+.card .go::after { content: "→"; color: var(--gold); font-size: 14px; }
+.card.red-theme .go::after { color: var(--red); }
+
+.brand-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--stone); margin-bottom: 12px;
+}
+.brand-pill::before { content: ""; width: 20px; height: 1px; }
+.brand-pill.lb::before { background: var(--gold); }
+.brand-pill.wt::before { background: var(--red); }
+
+.section-brand-hd {
+  display: flex; align-items: center; gap: 20px;
+  padding-bottom: 16px; margin-bottom: 28px;
+  border-bottom: 2px solid var(--gold);
+}
+.section-brand-hd.red { border-bottom-color: var(--red); }
+.section-brand-hd .ix { font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; color: var(--gold-deep); text-transform: uppercase; }
+.section-brand-hd.red .ix { color: var(--red); }
+.section-brand-hd h3 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 32px; color: var(--navy); margin: 0; letter-spacing: -0.01em; }
+.section-brand-hd.red h3 { font-family: var(--sans); font-weight: 700; font-style: normal; text-transform: uppercase; font-size: 24px; letter-spacing: -0.005em; color: #2F2A27; }
+.section-brand-hd .tag { margin-left: auto; font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; color: var(--stone); text-transform: uppercase; }
+
+.brand-section { margin-bottom: 60px; }
+
+footer {
+  padding: 40px 56px 32px;
+  background: var(--navy-deep);
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(245,241,232,0.45);
+}
+footer .g { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="lbl">§ The Wesson Group · Brand Package</div>
+  <div class="meta">MMXXVI · Test Environment</div>
+</div>
+
+<div class="hero">
+  <div class="eyebrow">Wesson Group · Web &amp; Brand Package</div>
+  <h1>Three sites.<br/><em>One system.</em></h1>
+  <p>Marketing websites and stationery templates for Lionsbridge Investments, Lionsbridge, and Westech International — all sharing a consistent Wesson Group identity with brand-specific voice and accent.</p>
+</div>
+
+<!-- WEBSITES -->
+<div class="section">
+  <div class="section-hd">
+    <div class="num">§ 01<br/>Websites</div>
+    <h2>The <em>three sites.</em></h2>
+  </div>
+
+  <div class="brand-section">
+    <div class="section-brand-hd">
+      <div class="ix">§ i · London</div>
+      <h3>Lionsbridge Investments</h3>
+      <div class="tag">Navy + Gold · Cormorant / Inter · Sponsor &amp; Capital</div>
+    </div>
+    <div class="grid grid-2" style="max-width: 800px;">
+      <a class="card" href="investments.html">
+        <div class="n">§ Website</div>
+        <h3>Lionsbridge Investments</h3>
+        <div class="sub">lionsbridgeinvestments.co.uk</div>
+        <p>Capital and sponsorship arm. Sovereign JV structuring, institutional co-investment, the Tirek &amp; Amesmessa featured deal.</p>
+        <div class="go"><span>Open website</span></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="brand-section">
+    <div class="section-brand-hd">
+      <div class="ix">§ ii · Sydney</div>
+      <h3>Lionsbridge</h3>
+      <div class="tag">Navy + Gold · Cormorant / Inter · Operator &amp; Management</div>
+    </div>
+    <div class="grid grid-2" style="max-width: 800px;">
+      <a class="card" href="lionsbridge.html">
+        <div class="n">§ Website</div>
+        <h3>Lionsbridge</h3>
+        <div class="sub">lionsbridge.com.au</div>
+        <p>Operating company of the Wesson Group. The executive bench on the ground — board seats, sovereign relations, P&amp;L.</p>
+        <div class="go"><span>Open website</span></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="brand-section">
+    <div class="section-brand-hd red">
+      <div class="ix">§ iii · Sydney</div>
+      <h3>Westech International</h3>
+      <div class="tag">Red + Cream · Cinzel / Poppins · Engineering &amp; Build</div>
+    </div>
+    <div class="grid grid-2" style="max-width: 800px;">
+      <a class="card red-theme" href="westech.html">
+        <div class="n">§ Website</div>
+        <h3>Westech International</h3>
+        <div class="sub">westech.com.au</div>
+        <p>Engineering and EPC/EPCM delivery. Resource engineering across four continents — design, build, sustain.</p>
+        <div class="go"><span>Open website</span></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- TEMPLATES -->
+<div class="section">
+  <div class="section-hd">
+    <div class="num">§ 02<br/>Templates</div>
+    <h2>Stationery <em>system.</em></h2>
+  </div>
+
+  <div class="brand-section">
+    <div class="section-brand-hd">
+      <div class="ix">§ i · Sponsor &amp; Capital · London</div>
+      <h3>Lionsbridge Investments</h3>
+      <div class="tag">Navy + Gold</div>
+    </div>
+    <div class="grid grid-3">
+      <a class="card" href="templates/investments-letter.html">
+        <div class="n">§ i · Correspondence</div>
+        <h3>Letterhead</h3>
+        <p>Formal sovereign and investor correspondence. Ledger motif header, gold rule, Mayfair return-address block.</p>
+        <div class="go"><span>Open template</span></div>
+      </a>
+      <a class="card" href="templates/investments-memo.html">
+        <div class="n">§ ii · Internal</div>
+        <h3>Memorandum</h3>
+        <p>Capital desk internal memo — data-room references, IC routing block, confidentiality footer.</p>
+        <div class="go"><span>Open template</span></div>
+      </a>
+      <a class="card" href="templates/investments-report.html">
+        <div class="n">§ iii · Cover</div>
+        <h3>Report Cover</h3>
+        <p>Investment committee / data-room document cover — classification, volume, fiscal year and project stamp.</p>
+        <div class="go"><span>Open template</span></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="brand-section">
+    <div class="section-brand-hd">
+      <div class="ix">§ ii · Operator &amp; Management · Sydney</div>
+      <h3>Lionsbridge</h3>
+      <div class="tag">Navy + Gold</div>
+    </div>
+    <div class="grid grid-3">
+      <a class="card" href="templates/lionsbridge-letter.html">
+        <div class="n">§ i · Correspondence</div>
+        <h3>Letterhead</h3>
+        <p>Board, sovereign and offtake correspondence. Governor Phillip Tower return-address, operating-company voice.</p>
+        <div class="go"><span>Open template</span></div>
+      </a>
+      <a class="card" href="templates/lionsbridge-memo.html">
+        <div class="n">§ ii · Internal</div>
+        <h3>Memorandum</h3>
+        <p>Executive and board memo — distribution list, reference grid, decision-required framing.</p>
+        <div class="go"><span>Open template</span></div>
+      </a>
+      <a class="card" href="templates/lionsbridge-report.html">
+        <div class="n">§ iii · Cover</div>
+        <h3>Report Cover</h3>
+        <p>Operating and board report cover — asset name, period, author, circulation list and security level.</p>
+        <div class="go"><span>Open template</span></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="brand-section">
+    <div class="section-brand-hd red">
+      <div class="ix">§ iii · Engineering &amp; Build · Sydney</div>
+      <h3>Westech International</h3>
+      <div class="tag">Red + Cream</div>
+    </div>
+    <div class="grid grid-3">
+      <a class="card red-theme" href="templates/westech-letter.html">
+        <div class="n">§ i · Correspondence</div>
+        <h3>Letterhead</h3>
+        <p>Client, regulator and vendor correspondence. Sunrise-stripe mark, red footer band, technical reference block.</p>
+        <div class="go"><span>Open template</span></div>
+      </a>
+      <a class="card red-theme" href="templates/westech-memo.html">
+        <div class="n">§ ii · Internal</div>
+        <h3>Memorandum</h3>
+        <p>Technical and site memo — project number, discipline, revision and distribution grid.</p>
+        <div class="go"><span>Open template</span></div>
+      </a>
+      <a class="card red-theme" href="templates/westech-report.html">
+        <div class="n">§ iii · Cover</div>
+        <h3>Report Cover</h3>
+        <p>Technical and feasibility report cover — JORC / NI 43-101 classification, document ID, revision table.</p>
+        <div class="go"><span>Open template</span></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© MMXXVI · Wesson Group · Brand Package</span>
+  <span class="g">Test Environment</span>
+  <span>index · v1.0</span>
+</footer>
+
+</body>
+</html>

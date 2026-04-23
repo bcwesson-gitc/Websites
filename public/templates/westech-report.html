@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Westech International — Report Cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --wt-red:#B23621; --wt-red-deep:#8F2514; --wt-red-bright:#C64733; --wt-red-deeper:#6F1C0F;
+  --wt-ink:#1C1918; --wt-charcoal:#2F2A27; --wt-body:#3A3330; --wt-stone:#6A6360;
+  --wt-panel:#EEEAE3; --wt-paper:#F6F2EC; --wt-line:#D9D3CA;
+  --wt-cream:#F8EAC6; --wt-gold:#E7B92F; --wt-orange:#C55736;
+  --font-display:"Cinzel", Georgia, serif;
+  --font-body:"Poppins", sans-serif;
+  --font-mono:"JetBrains Mono", monospace;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; }
+body { background:#dcd6cc; font-family:var(--font-body); color:#fff; padding:30px 20px; -webkit-font-smoothing:antialiased; }
+.page { width:210mm; min-height:297mm; margin:0 auto; background:var(--wt-charcoal); position:relative; box-shadow:0 18px 50px -20px rgba(0,0,0,.35); overflow:hidden; display:flex; flex-direction:column; }
+@media print { body{background:#fff;padding:0;} .page{box-shadow:none;} }
+
+/* Decorative — sunrise columns on right edge */
+.page::before {
+  content:""; position:absolute; right:0; top:0; bottom:0; width: 26mm;
+  background:
+    linear-gradient(to bottom,
+      var(--wt-red-deeper) 0 25%,
+      var(--wt-red) 25% 50%,
+      var(--wt-orange) 50% 75%,
+      var(--wt-cream) 75% 100%);
+}
+.page::after {
+  content:"W"; position:absolute; left:-20px; bottom:-80px;
+  font-family: var(--font-display); font-weight: 600; font-size: 560px;
+  color: rgba(178,54,33,0.14); line-height: 1; pointer-events: none;
+}
+
+.inner { padding: 18mm 35mm 16mm 20mm; flex: 1; display: flex; flex-direction: column; position: relative; z-index: 2; }
+
+/* Top */
+.top { display:flex; justify-content:space-between; align-items:flex-start; padding-bottom: 10mm; border-bottom: 2px solid var(--wt-red); }
+.top .mark .word { font-family: var(--font-display); font-weight: 600; font-size: 34px; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; line-height: 1; }
+.top .mark .word em { color: var(--wt-red-bright); font-style: normal; }
+.top .mark .intl { font-family: var(--font-display); font-weight: 500; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wt-cream); margin-top: 8px; }
+.top .mark .sub { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.top .class { text-align: right; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wt-cream); border: 1px solid var(--wt-red-bright); padding: 8px 12px; }
+
+.middle { margin-top: auto; padding: 10mm 0; }
+.middle .ey { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--wt-cream); margin-bottom: 22px; display: flex; gap: 14px; align-items: center; }
+.middle .ey::before { content:""; width:44px; height:2px; background: var(--wt-red); }
+.middle .kind { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--wt-red-bright); margin-bottom: 12px; }
+.middle h1 { font-family: var(--font-display); font-weight: 600; font-size: 56px; color: #fff; margin: 0 0 14px; line-height: 1.02; letter-spacing: 0.01em; text-transform: uppercase; }
+.middle h1 .r { color: var(--wt-red-bright); }
+.middle .sub { font-family: var(--font-body); font-weight: 400; font-size: 16px; color: rgba(255,255,255,0.8); max-width: 135mm; line-height: 1.5; }
+
+.idblock { margin-top: 16mm; padding: 10mm 0; border-top: 1px solid var(--wt-red); border-bottom: 1px solid rgba(255,255,255,0.15); display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.idblock .f .k { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wt-red-bright); margin-bottom: 8px; }
+.idblock .f .v { font-family: var(--font-display); font-weight: 500; font-size: 16px; color: #fff; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.2; }
+.idblock .f .v.id { font-family: var(--font-mono); font-size: 13px; color: var(--wt-cream); letter-spacing: 0.08em; }
+
+.rev { margin-top: 8mm; }
+.rev .hd { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wt-red-bright); margin-bottom: 10px; }
+.rev table { width: 100%; border-collapse: collapse; }
+.rev th { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); font-weight: 500; text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid rgba(255,255,255,0.25); }
+.rev td { font-size: 9pt; color: rgba(255,255,255,0.88); padding: 8px 10px 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-family: var(--font-mono); letter-spacing: 0.04em; }
+
+.bottom { margin-top: 8mm; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 6mm; border-top: 2px solid var(--wt-red); font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+.bottom .g { color: var(--wt-red-bright); }
+.bottom .stamp { width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 600; font-size: 28px; color: var(--wt-cream); border: 2px solid var(--wt-red-bright); letter-spacing: 0.05em; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="inner">
+    <div class="top">
+      <div class="mark">
+        <div class="word">WES<em>TECH</em></div>
+        <div class="intl">International</div>
+        <div class="sub">§ Engineering &amp; Build · A Wesson Group Co.</div>
+      </div>
+      <div class="class">§ Confidential · Client issue</div>
+    </div>
+
+    <div class="middle">
+      <div class="ey">Project · [Code] · [Country]</div>
+      <div class="kind">§ Feasibility Study · NI 43-101 compliant</div>
+      <h1>[Project name] —<br/><span class="r">[study type].</span></h1>
+      <p class="sub">[One-sentence descriptor — scope, phase, and the client for whom this study was prepared. Factual and technical; no marketing register.]</p>
+    </div>
+
+    <div class="idblock">
+      <div class="f"><div class="k">§ Project</div><div class="v">[Name]</div></div>
+      <div class="f"><div class="k">§ Jurisdiction</div><div class="v">[Country]</div></div>
+      <div class="f"><div class="k">§ Client</div><div class="v">Lionsbridge</div></div>
+      <div class="f"><div class="k">§ Phase</div><div class="v">[FEED / EPC]</div></div>
+      <div class="f"><div class="k">§ Document ID</div><div class="v id">WT-[PRJ]-RPT-[NNN]</div></div>
+      <div class="f"><div class="k">§ Revision</div><div class="v id">0</div></div>
+      <div class="f"><div class="k">§ Issue date</div><div class="v id">[DD·MM·YYYY]</div></div>
+      <div class="f"><div class="k">§ Status</div><div class="v id">Issued for Review</div></div>
+    </div>
+
+    <div class="rev">
+      <div class="hd">§ Revision history</div>
+      <table>
+        <thead><tr><th style="width:10%">Rev.</th><th style="width:18%">Date</th><th style="width:22%">Prepared</th><th style="width:22%">Checked</th><th style="width:16%">Approved</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>[DD·MM·YYYY]</td><td>[Initials]</td><td>[Initials]</td><td>[Initials]</td><td>Internal draft</td></tr>
+          <tr><td>B</td><td>[DD·MM·YYYY]</td><td>[Initials]</td><td>[Initials]</td><td>[Initials]</td><td>IFR</td></tr>
+          <tr><td>0</td><td>[DD·MM·YYYY]</td><td>[Initials]</td><td>[Initials]</td><td>[Initials]</td><td>IFI · Client issue</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bottom">
+      <span>WT-[PRJ]-RPT-[NNN] · Rev. 0</span>
+      <span class="g">Prepared by Westech International · Not for distribution</span>
+      <div class="stamp">CPEng</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

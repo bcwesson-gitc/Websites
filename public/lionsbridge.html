@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lionsbridge — A Wesson Group Company</title>
+<meta name="viewport" content="width=1440">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --lb-navy: #1F2347;
+  --lb-navy-deep: #14172E;
+  --lb-navy-ink: #0E1125;
+  --lb-gold: #C9A35A;
+  --lb-gold-bright: #D9B574;
+  --lb-gold-deep: #A8853F;
+  --lb-cream: #F5F1E8;
+  --lb-paper: #FAF7F0;
+  --lb-bone: #E8E2D1;
+  --lb-stone: #8A8578;
+  --lb-graphite: #3A3A42;
+  --lb-line: rgba(31, 35, 71, 0.12);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body);
+  color: var(--lb-navy-ink);
+  background: var(--lb-paper);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* Topbar — sticky */
+.topbar {
+  position: sticky; top: 36px; z-index: 40;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 22px 64px;
+  background: rgba(250, 247, 240, 0.92);
+  backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid rgba(31,35,71,0.08);
+}
+.topbar .brand { display: flex; align-items: baseline; gap: 14px; white-space: nowrap; }
+.topbar .brand .mark { font-family: var(--font-display); font-style: italic; font-size: 26px; color: var(--lb-navy); letter-spacing: -0.01em; line-height: 1; }
+.topbar .brand .sub { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--lb-gold-deep); border-left: 1px solid var(--lb-line); padding-left: 14px; }
+.topbar nav { display: flex; gap: 32px; font-family: var(--font-body); font-size: 13px; letter-spacing: 0.04em; color: var(--lb-navy); }
+.topbar nav a { position: relative; padding: 6px 0; transition: color .15s; }
+.topbar nav a:hover { color: var(--lb-gold-deep); }
+.topbar .cta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lb-gold-deep); border-bottom: 1px solid var(--lb-gold); padding-bottom: 3px; }
+
+/* Reusable */
+.eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lb-gold-deep); }
+.section-num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lb-gold-deep); padding-top: 20px; border-top: 1px solid var(--lb-gold); display: block; width: 120px; }
+.display-serif { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; }
+em.italic { font-style: italic; color: var(--lb-gold-deep); }
+
+/* ───────── HERO ───────── */
+.hero { padding: 72px 64px 56px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 80px; align-items: end; }
+.hero .meta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lb-gold-deep); margin-bottom: 28px; display:flex; gap: 20px; align-items: center; }
+.hero .meta::before { content: ""; width: 44px; height: 1px; background: var(--lb-gold); }
+.hero h1 { font-family: var(--font-display); font-weight: 400; font-size: 96px; line-height: 0.98; letter-spacing: -0.018em; margin: 0; color: var(--lb-navy); }
+.hero h1 em { font-style: italic; color: var(--lb-gold-deep); }
+.hero .side { align-self: end; padding-bottom: 24px; }
+.hero .side p { font-size: 16px; line-height: 1.65; color: var(--lb-graphite); max-width: 380px; margin: 0; }
+.hero .side .by { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lb-stone); margin-top: 28px; }
+
+.herofig { margin: 44px 64px 0; aspect-ratio: 16/7; background: linear-gradient(135deg, #14172E 0%, #1F2347 45%, #3A2F22 100%); position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 44px; color: #fff; }
+.herofig::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 28% 42%, rgba(201,163,90,0.18), transparent 55%), radial-gradient(circle at 72% 60%, rgba(201,163,90,0.1), transparent 50%); }
+.herofig::after { content: "Au"; position: absolute; right: 40px; top: 30px; font-family: var(--font-display); font-style: italic; font-size: 200px; color: rgba(201,163,90,0.12); line-height: 1; }
+.herofig .cap { position: relative; z-index: 2; display: flex; justify-content: space-between; width: 100%; align-items: flex-end; gap: 60px; }
+.herofig .cap .tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; color: var(--lb-gold); text-transform: uppercase; }
+.herofig .cap .ttl { font-family: var(--font-display); font-style: italic; font-size: 24px; max-width: 500px; line-height: 1.25; }
+.herofig .placeholder { position: absolute; top: 22px; left: 22px; font-family: var(--font-mono); font-size: 9px; color: rgba(255,255,255,0.32); letter-spacing: 0.18em; }
+
+/* ───────── STATS ───────── */
+.stats { padding: 88px 64px; display: grid; grid-template-columns: 200px repeat(4, 1fr); gap: 40px; border-bottom: 1px solid rgba(31,35,71,0.1); align-items: start; }
+.stats .stat .n { font-family: var(--font-display); font-size: 58px; line-height: 1; color: var(--lb-navy); font-feature-settings: "lnum" 1, "tnum" 1; }
+.stats .stat .n em { font-style: italic; font-size: 40px; color: var(--lb-gold-deep); }
+.stats .stat .lab { font-size: 12px; color: var(--lb-graphite); margin-top: 16px; line-height: 1.5; letter-spacing: 0.02em; max-width: 170px; }
+
+/* ───────── THESIS ───────── */
+.pitch { padding: 110px 64px; display: grid; grid-template-columns: 200px 1fr; gap: 80px; border-bottom: 1px solid rgba(31,35,71,0.1); }
+.pitch .copy { max-width: 860px; }
+.pitch .copy p.lead { font-family: var(--font-display); font-weight: 400; font-size: 42px; line-height: 1.15; color: var(--lb-navy); margin: 0 0 40px; letter-spacing: -0.008em; }
+.pitch .copy p.lead em { font-style: italic; color: var(--lb-gold-deep); }
+.pitch .copy p.body { font-size: 16px; line-height: 1.75; color: var(--lb-graphite); max-width: 680px; margin: 0 0 18px; }
+
+/* ───────── SERVICES (three pillars) ───────── */
+.services { padding: 110px 64px; border-bottom: 1px solid rgba(31,35,71,0.1); }
+.services .hd { display: grid; grid-template-columns: 200px 1fr; gap: 80px; margin-bottom: 64px; }
+.services .hd h2 { font-family: var(--font-display); font-weight: 400; font-size: 56px; color: var(--lb-navy); margin: 0; line-height: 1.05; letter-spacing: -0.012em; max-width: 800px; }
+.services .hd h2 em { font-style: italic; color: var(--lb-gold-deep); }
+.services .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(31,35,71,0.1); border: 1px solid rgba(31,35,71,0.1); }
+.services .card { background: var(--lb-paper); padding: 44px 36px 40px; display: flex; flex-direction: column; min-height: 440px; transition: background .2s; }
+.services .card:hover { background: #fff; }
+.services .card .n { font-family: var(--font-display); font-style: italic; font-size: 38px; color: var(--lb-gold-deep); margin-bottom: 20px; line-height: 1; }
+.services .card h3 { font-family: var(--font-display); font-weight: 500; font-size: 30px; color: var(--lb-navy); margin: 0 0 16px; letter-spacing: -0.008em; }
+.services .card p { font-size: 14px; line-height: 1.65; color: var(--lb-graphite); margin: 0 0 20px; }
+.services .card ul { list-style: none; padding: 0; margin: auto 0 0; border-top: 1px solid var(--lb-line); padding-top: 18px; }
+.services .card ul li { font-size: 12px; color: var(--lb-graphite); padding: 5px 0; letter-spacing: 0.02em; display: flex; gap: 10px; }
+.services .card ul li::before { content: "§"; color: var(--lb-gold); font-family: var(--font-display); font-style: italic; }
+
+/* ───────── PROJECTS ───────── */
+.proj { background: #1F2347; color: #fff; padding: 110px 64px; }
+.proj .head { display: grid; grid-template-columns: 200px 1fr auto; gap: 40px; align-items: baseline; margin-bottom: 60px; }
+.proj .head .ey { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lb-gold); padding-top: 20px; border-top: 1px solid var(--lb-gold); }
+.proj h2 { font-family: var(--font-display); font-weight: 400; font-size: 60px; margin: 0; letter-spacing: -0.012em; line-height: 1.05; max-width: 800px; }
+.proj h2 em { font-style: italic; color: var(--lb-gold); }
+.proj .more { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lb-gold); border-bottom: 1px solid var(--lb-gold); padding-bottom: 4px; }
+
+/* Featured current project */
+.feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; padding: 36px 0 64px; border-bottom: 1px solid rgba(201,163,90,0.22); margin-bottom: 50px; }
+.feature .img { aspect-ratio: 5/4; background: linear-gradient(135deg, #14172E 0%, #1F2347 55%, #3A2F22 100%); position: relative; overflow: hidden; }
+.feature .img::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 35% 50%, rgba(201,163,90,0.22), transparent 60%); }
+.feature .img::after { content: "Au"; position: absolute; right: 24px; top: 20px; font-family: var(--font-display); font-style: italic; font-size: 120px; color: rgba(201,163,90,0.12); line-height: 1; }
+.feature .img .pl { position: absolute; bottom: 24px; left: 24px; font-family: var(--font-mono); font-size: 9px; color: rgba(201,163,90,0.8); letter-spacing: 0.2em; text-transform: uppercase; }
+.feature .txt .tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lb-gold); margin-bottom: 20px; }
+.feature .txt h3 { font-family: var(--font-display); font-weight: 500; font-size: 48px; margin: 0 0 18px; letter-spacing: -0.012em; line-height: 1.05; }
+.feature .txt p { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.7); margin: 0 0 18px; max-width: 560px; }
+.feature .kpis { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(201,163,90,0.3); padding-top: 24px; margin-top: 28px; gap: 14px; }
+.feature .kpis .k .v { font-family: var(--font-display); font-size: 26px; color: var(--lb-gold); line-height: 1; font-feature-settings: "lnum" 1, "tnum" 1; }
+.feature .kpis .k .l { font-size: 10px; color: rgba(255,255,255,0.55); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 8px; font-family: var(--font-mono); }
+
+/* Portfolio grid — 3 historical */
+.portgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(255,255,255,0.08); }
+.projcard { background: #1F2347; padding: 36px 30px; min-height: 320px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(255,255,255,0.04); }
+.projcard .country { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--lb-gold); }
+.projcard h4 { font-family: var(--font-display); font-weight: 500; font-size: 28px; margin: 14px 0 12px; letter-spacing: -0.01em; }
+.projcard .desc { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.6; max-width: 320px; margin-bottom: 24px; }
+.projcard .kpis { display: flex; gap: 24px; border-top: 1px solid rgba(201,163,90,0.3); padding-top: 18px; }
+.projcard .kpis div .v { font-family: var(--font-display); font-size: 20px; color: var(--lb-gold); font-feature-settings: "lnum" 1, "tnum" 1; }
+.projcard .kpis div .l { font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; font-family: var(--font-mono); }
+
+/* ───────── CAPABILITIES (from capability statement) ───────── */
+.cap { padding: 110px 64px; border-bottom: 1px solid rgba(31,35,71,0.1); }
+.cap .hd { display: grid; grid-template-columns: 200px 1fr; gap: 80px; margin-bottom: 64px; }
+.cap .hd h2 { font-family: var(--font-display); font-weight: 400; font-size: 56px; color: var(--lb-navy); margin: 0; letter-spacing: -0.012em; line-height: 1.05; max-width: 780px; }
+.cap .hd h2 em { font-style: italic; color: var(--lb-gold-deep); }
+.cap .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 64px; margin-left: 280px; }
+.cap .item .n { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; color: var(--lb-gold-deep); margin-bottom: 16px; }
+.cap .item h5 { font-family: var(--font-display); font-weight: 500; font-size: 22px; color: var(--lb-navy); margin: 0 0 10px; }
+.cap .item p { font-size: 13px; line-height: 1.6; color: var(--lb-graphite); margin: 0; }
+
+/* ───────── MANAGEMENT ───────── */
+.mgmt { padding: 110px 64px; background: var(--lb-cream); border-bottom: 1px solid rgba(31,35,71,0.1); }
+.mgmt .hd { display: grid; grid-template-columns: 200px 1fr; gap: 80px; margin-bottom: 56px; }
+.mgmt .hd h2 { font-family: var(--font-display); font-weight: 400; font-size: 56px; color: var(--lb-navy); margin: 0; letter-spacing: -0.012em; line-height: 1.05; max-width: 760px; }
+.mgmt .hd h2 em { font-style: italic; color: var(--lb-gold-deep); }
+.mgmt .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(31,35,71,0.1); border: 1px solid rgba(31,35,71,0.08); }
+.mgmt .member { background: var(--lb-cream); padding: 36px 32px; min-height: 280px; }
+.mgmt .member .role { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--lb-gold-deep); margin-bottom: 20px; }
+.mgmt .member h5 { font-family: var(--font-display); font-weight: 500; font-size: 26px; color: var(--lb-navy); margin: 0 0 10px; letter-spacing: -0.008em; }
+.mgmt .member .loc { font-size: 11px; color: var(--lb-stone); letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--font-mono); margin-bottom: 16px; }
+.mgmt .member p { font-size: 13px; line-height: 1.6; color: var(--lb-graphite); margin: 0; }
+
+/* ───────── OFFICES ───────── */
+.offices { padding: 110px 64px; display: grid; grid-template-columns: 200px 1fr; gap: 80px; border-bottom: 1px solid rgba(31,35,71,0.1); }
+.offices h2 { font-family: var(--font-display); font-weight: 400; font-size: 56px; color: var(--lb-navy); margin: 0 0 48px; letter-spacing: -0.012em; line-height: 1.05; }
+.offices h2 em { font-style: italic; color: var(--lb-gold-deep); }
+.offices .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+.offices .o .num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; color: var(--lb-gold-deep); padding-top: 18px; border-top: 1px solid var(--lb-gold); display: block; margin-bottom: 18px; }
+.offices .o .city { font-family: var(--font-display); font-size: 32px; color: var(--lb-navy); letter-spacing: -0.01em; margin-bottom: 6px; }
+.offices .o .city em { font-style: italic; color: var(--lb-gold-deep); font-size: 16px; display: inline-block; margin-left: 6px; vertical-align: middle; }
+.offices .o .addr { font-size: 12px; line-height: 1.65; color: var(--lb-graphite); margin-top: 10px; }
+.offices .o .t { font-family: var(--font-mono); font-size: 11px; color: var(--lb-navy); margin-top: 10px; letter-spacing: 0.02em; }
+
+/* ───────── CTA ───────── */
+.cta-block { background: var(--lb-navy-ink); color: var(--lb-cream); padding: 120px 64px; position: relative; overflow: hidden; }
+.cta-block::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 75% 40%, rgba(201,163,90,0.18), transparent 55%); }
+.cta-block::after { content: "§"; position: absolute; right: 80px; top: 60px; font-family: var(--font-display); font-style: italic; font-size: 280px; color: rgba(201,163,90,0.1); line-height: 1; }
+.cta-block .wrap { display: grid; grid-template-columns: 200px 1fr; gap: 80px; position: relative; z-index: 2; }
+.cta-block .ey { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lb-gold); padding-top: 20px; border-top: 1px solid var(--lb-gold); }
+.cta-block h2 { font-family: var(--font-display); font-weight: 400; font-size: 68px; line-height: 1.04; letter-spacing: -0.015em; color: var(--lb-cream); margin: 0 0 40px; max-width: 900px; }
+.cta-block h2 em { font-style: italic; color: var(--lb-gold); }
+.cta-block .row { display: flex; gap: 32px; align-items: center; margin-top: 12px; }
+.cta-block .primary { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lb-navy-ink); background: var(--lb-gold); padding: 16px 26px; display: inline-block; }
+.cta-block .secondary { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lb-gold); border-bottom: 1px solid var(--lb-gold); padding-bottom: 4px; }
+
+/* ───────── FOOTER ───────── */
+footer.site { background: var(--lb-navy); color: rgba(245,241,232,0.7); padding: 72px 64px 32px; }
+footer.site .grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(201,163,90,0.25); }
+footer.site .brand .mark { font-family: var(--font-display); font-style: italic; font-size: 32px; color: var(--lb-cream); letter-spacing: -0.01em; margin-bottom: 10px; }
+footer.site .brand .tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lb-gold); margin-bottom: 18px; }
+footer.site .brand p { font-size: 13px; line-height: 1.65; color: rgba(245,241,232,0.6); max-width: 280px; margin: 0; }
+footer.site .col h6 { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lb-gold); margin: 0 0 16px; font-weight: 500; }
+footer.site .col a { font-size: 13px; color: rgba(245,241,232,0.7); line-height: 1.9; display: block; transition: color .15s; }
+footer.site .col a:hover { color: var(--lb-gold-bright); }
+footer.site .rule { padding-top: 24px; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,241,232,0.5); }
+footer.site .rule .g { color: var(--lb-gold); }
+</style>
+</head>
+<body>
+
+<!-- GROUP BAR -->
+<div style="background: var(--lb-navy-ink); color: rgba(245,241,232,0.7); padding: 10px 64px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase; border-bottom: 1px solid rgba(201,163,90,0.3);">
+  <div style="color: var(--lb-gold);">§ The Wesson Group</div>
+  <div style="display: flex; gap: 28px;">
+    <a href="investments.html" style="transition: color .15s; display: flex; gap: 8px; align-items: center; color: rgba(245,241,232,0.7);">Lionsbridge Investments <span style="color: rgba(245,241,232,0.4);">· Sponsor</span></a>
+    <a href="#" style="display: flex; gap: 8px; align-items: center; color: var(--lb-gold);">Lionsbridge <span style="color: var(--lb-gold-deep);">· Operator</span></a>
+    <a href="westech.html" style="transition: color .15s; display: flex; gap: 8px; align-items: center; color: rgba(245,241,232,0.7);">Westech <span style="color: rgba(245,241,232,0.4);">· Engineer</span></a>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">Lionsbridge</span>
+    <span class="sub">A Wesson Group Co.</span>
+  </div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#management">Management</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="cta">Investor Briefing →</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div>
+    <div class="meta"><span>Vol. XLI</span><span>·</span><span>The Operating Arm</span><span>·</span><span>MMXXVI</span></div>
+    <h1>The people who <br/><em>run the project.</em></h1>
+  </div>
+  <div class="side">
+    <p>Lionsbridge is the operating company of the Wesson Group — the executive bench that takes a sponsored project, holds the board seats, negotiates with the sovereign, and runs the asset day-to-day. Capital is arranged by <a href="investments.html" style="color:var(--lb-gold-deep); border-bottom:1px solid var(--lb-gold);">Lionsbridge Investments</a>. Engineering is delivered by <a href="westech.html" style="color:var(--lb-gold-deep); border-bottom:1px solid var(--lb-gold);">Westech International</a>. The people on the ground — answerable for performance — are us.</p>
+    <div class="by">Sydney · London · Paris · Dubai</div>
+  </div>
+</section>
+
+<div class="herofig">
+  <div class="placeholder">[ Hero Imagery · Tirek &amp; Amesmessa / Algeria ]</div>
+  <div class="cap">
+    <div class="tag">§ Sponsored · Algeria · 1.1 Moz LOM</div>
+    <div class="ttl">"Concept to cashflow — sponsored, partnered, and implemented under one integrated team."</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="section-num">§ 01<br/>By the numbers</div>
+  <div class="stat"><div class="n">40<em>+</em></div><div class="lab">Years of operating &amp; management experience</div></div>
+  <div class="stat"><div class="n">4<em>×</em></div><div class="lab">Continents with live boards &amp; operating teams</div></div>
+  <div class="stat"><div class="n">10.5<em>×</em></div><div class="lab">Market cap uplift under Lionsbridge management</div></div>
+  <div class="stat"><div class="n">1.1<em>Moz</em></div><div class="lab">Currently operated on our own account · Algeria</div></div>
+</section>
+
+<!-- THESIS / ABOUT -->
+<section class="pitch" id="about">
+  <div class="section-num">§ 02<br/>Our role</div>
+  <div class="copy">
+    <p class="lead">Lionsbridge is the <em>operating arm</em> of the Wesson Group — the management bench that takes a project from sponsored opportunity to producing asset, and runs it.</p>
+    <p class="body">Within the Group, roles are distinct and integrated. <b>Lionsbridge Investments</b> sponsors the opportunity, structures the partnership, and aligns institutional capital. <b>Westech International</b> engineers, procures, constructs, and commissions. <b>Lionsbridge</b> is the operating company in the middle — holding the executive mandate, the board seats, and the direct relationships with sovereigns, regulators and offtakers.</p>
+    <p class="body">Concretely: once Investments has sponsored a project and committed capital, Lionsbridge stands up the corporate structure, appoints the management team, runs the listing and reporting cycle, negotiates the JV and fiscal terms, and manages the interface with Westech on engineering delivery. Once commissioned, Lionsbridge runs the operation — P&amp;L, workforce, safety, and reserves.</p>
+    <p class="body">That is why the historic record reads as it does: every project you'll see below was a project we ran. Tirek &amp; Amesmessa is the first we run on our own account, under a fully-integrated Group model.</p>
+  </div>
+</section>
+
+<!-- ENGAGEMENT -->
+<section class="services" id="services">
+  <div class="hd">
+    <div class="section-num">§ 03<br/>Engagement</div>
+    <h2>Three ways to engage. <em>One operating bench behind all of them.</em></h2>
+  </div>
+  <div class="trio">
+    <div class="card">
+      <div class="n">i.</div>
+      <h3>Principal</h3>
+      <p>Projects we originate, underwrite, and operate on our own balance sheet — with co-investors alongside us, not above us. Our new centre of gravity.</p>
+      <ul>
+        <li>Direct asset ownership &amp; JV control</li>
+        <li>Co-investment with aligned capital</li>
+        <li>Sovereign &amp; state-partner structuring</li>
+        <li>End-to-end operating responsibility</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="n">ii.</div>
+      <h3>Operating Partner</h3>
+      <p>The role we have played for forty years — the team brought in by institutional sponsors and strategy houses to execute the plan once the thesis is set.</p>
+      <ul>
+        <li>Management for sponsor-owned assets</li>
+        <li>Turnaround &amp; operational reset</li>
+        <li>Implementation of sponsor-led strategy</li>
+        <li>Board &amp; executive secondment</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="n">iii.</div>
+      <h3>Advisory &amp; Finance</h3>
+      <p>Select corporate and financial mandates where we can add measurable value — drawing on the same team that has raised US$800M+ across our history.</p>
+      <ul>
+        <li>Equity &amp; debt capital raising</li>
+        <li>AIM, ASX, LSE listings</li>
+        <li>Offtake &amp; royalty structuring</li>
+        <li>Sovereign &amp; JV negotiation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="proj" id="projects">
+  <div class="head">
+    <div class="ey">§ 04<br/>Track Record</div>
+    <h2>Every project below. <em>Operated and managed by us.</em></h2>
+    <a class="more" href="#">All projects →</a>
+  </div>
+
+  <!-- Current featured project: Tirek & Amesmessa -->
+  <div class="feature">
+    <div class="img">
+      <div class="pl">§ Plate I · Hoggar Shield · Tamanrasset</div>
+    </div>
+    <div class="txt">
+      <div class="tag">§ Operated by Lionsbridge · Algeria</div>
+      <h3>Tirek &amp; Amesmessa.</h3>
+      <p>The first project Lionsbridge runs on its own account. Sponsored by Lionsbridge Investments, delivered by Westech International, operated by Lionsbridge — an 81-kilometre gold-bearing shear corridor within a 1,400 km² tenure, less than 3% historically explored. JV negotiated directly with ENOR and the People's Democratic Republic of Algeria.</p>
+      <p>Brownfields restart with proven metallurgy, conventional CIL flow sheet, and a phased development model targeting first gold at month 19 and steady-state production by end of year 2. The operating team is in country.</p>
+      <div class="kpis">
+        <div class="k"><div class="v">$1.69B</div><div class="l">Post-tax NPV₁₅</div></div>
+        <div class="k"><div class="v">50%</div><div class="l">IRR unlevered</div></div>
+        <div class="k"><div class="v">1.1 Moz</div><div class="l">LOM gold</div></div>
+        <div class="k"><div class="v">37 mo</div><div class="l">Payback</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historical portfolio -->
+  <div class="portgrid">
+    <div class="projcard">
+      <div>
+        <div class="country">Fiji · Implemented</div>
+        <h4>Vatukoula Gold Mine</h4>
+        <div class="desc">Implementation mandate behind a listed sponsor. Three shafts to 900m returned to production in eighteen months; workforce fully nationalised. Today we would sponsor and co-underwrite this project ourselves.</div>
+      </div>
+      <div class="kpis">
+        <div><div class="v">900m</div><div class="l">Depth</div></div>
+        <div><div class="v">18 mo</div><div class="l">Restart</div></div>
+        <div><div class="v">100%</div><div class="l">Local</div></div>
+      </div>
+    </div>
+    <div class="projcard">
+      <div>
+        <div class="country">Australia · Implemented</div>
+        <h4>KBL Mining Ltd</h4>
+        <div class="desc">Board-appointed turnaround of a loss-making polymetallic underground. Converted to a profitable open-pit gold centre — a AUD 55M swing in operating performance under our implementation team.</div>
+      </div>
+      <div class="kpis">
+        <div><div class="v">+35M</div><div class="l">AUD p.a.</div></div>
+        <div><div class="v">12 mo</div><div class="l">Build</div></div>
+        <div><div class="v">500ktpa</div><div class="l">Plant</div></div>
+      </div>
+    </div>
+    <div class="projcard">
+      <div>
+        <div class="country">Spain · Partnered &amp; implemented</div>
+        <h4>Black Dragon Gold Corp.</h4>
+        <div class="desc">Partnership with institutional and public-market capital, with Lionsbridge leading corporate and technical implementation through feasibility, AIM listing and offtake.</div>
+      </div>
+      <div class="kpis">
+        <div><div class="v">AIM</div><div class="l">Listed</div></div>
+        <div><div class="v">Feasible</div><div class="l">Status</div></div>
+        <div><div class="v">Au</div><div class="l">Commodity</div></div>
+      </div>
+    </div>
+    <div class="projcard">
+      <div>
+        <div class="country">Korea · Implemented</div>
+        <h4>Woulfe Mining</h4>
+        <div class="desc">Delivered the operating plan for a tungsten and molybdenum project under an institutional thesis. Technical oversight through feasibility and strategic review.</div>
+      </div>
+      <div class="kpis">
+        <div><div class="v">W · Mo</div><div class="l">Metals</div></div>
+        <div><div class="v">TSX-V</div><div class="l">Listed</div></div>
+        <div><div class="v">Feas.</div><div class="l">Stage</div></div>
+      </div>
+    </div>
+    <div class="projcard">
+      <div>
+        <div class="country">Finland · Partnered &amp; implemented</div>
+        <h4>Otso Gold</h4>
+        <div class="desc">Stepped in as management on a sponsor-backed greenstone-belt CIL project. Technical reset, resource redefinition, and a 10,000 m drill programme delivered end-to-end.</div>
+      </div>
+      <div class="kpis">
+        <div><div class="v">90koz</div><div class="l">Target p.a.</div></div>
+        <div><div class="v">10,000m</div><div class="l">Drill</div></div>
+        <div><div class="v">CIL</div><div class="l">Process</div></div>
+      </div>
+    </div>
+    <div class="projcard">
+      <div>
+        <div class="country">Fiji · Implemented</div>
+        <h4>Tuvatu</h4>
+        <div class="desc">Advanced a high-grade caldera-hosted vein system to finance-ready status for the sponsor — feasibility complete, permits secured, construction-ready.</div>
+      </div>
+      <div class="kpis">
+        <div><div class="v">1.1</div><div class="l">Moz resource</div></div>
+        <div><div class="v">Feas.</div><div class="l">Complete</div></div>
+        <div><div class="v">Dev</div><div class="l">Ready</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="cap">
+  <div class="hd">
+    <div class="section-num">§ 05<br/>Capability</div>
+    <h2>The operator's bench. <em>Corporate, board, sovereign, operations.</em></h2>
+  </div>
+  <div class="grid">
+    <div class="item"><div class="n">§ i</div><h5>Executive secondment</h5><p>CEO, CFO, COO and company secretarial into the asset holding entity. Installed by Lionsbridge, accountable to the board.</p></div>
+    <div class="item"><div class="n">§ ii</div><h5>Listings &amp; market relations</h5><p>AIM, ASX, LSE and TSX-V listings. Continuous disclosure, investor relations, broker and analyst coverage.</p></div>
+    <div class="item"><div class="n">§ iii</div><h5>Sovereign &amp; JV</h5><p>Direct engagement with governments, regulators and state-owned partners. Two-year Algerian negotiation as the reference case.</p></div>
+    <div class="item"><div class="n">§ iv</div><h5>Operations management</h5><p>Full P&amp;L ownership post-commissioning. Production, grade control, reserves, workforce, safety and community.</p></div>
+    <div class="item"><div class="n">§ v</div><h5>Turnaround &amp; restart</h5><p>Loss-making assets brought back to profitability. Debt restructuring, workforce reset, and operational re-engineering.</p></div>
+    <div class="item"><div class="n">§ vi</div><h5>Offtake &amp; commercial</h5><p>Doré, concentrate and royalty agreements. Marketing, logistics and working-capital structuring into end-markets.</p></div>
+  </div>
+</section>
+
+<!-- MANAGEMENT -->
+<section class="mgmt" id="management">
+  <div class="hd">
+    <div class="section-num">§ 06<br/>The Group</div>
+    <h2>Three roles. <em>One Wesson Group.</em></h2>
+  </div>
+  <div class="team">
+    <div class="member">
+      <div class="role">§ Sponsor &amp; Capital</div>
+      <h5><a href="investments.html" style="color:inherit;">Lionsbridge Investments ↗</a></h5>
+      <div class="loc">London · Investment arm</div>
+      <p>Sponsors and develops strategic projects in partnership with governments and global investors. Underwrites early works, structures the JV, and aligns institutional capital — then hands the running of the asset to Lionsbridge.</p>
+    </div>
+    <div class="member" style="background: var(--lb-paper); outline: 1px solid var(--lb-gold);">
+      <div class="role" style="color: var(--lb-gold-deep);">§ Operator &amp; Management · You are here</div>
+      <h5>Lionsbridge</h5>
+      <div class="loc">Sydney · Operating company</div>
+      <p>Holds the executive mandate, the board seats and the sovereign relationships. Runs the listed entity, negotiates the JV, and manages the asset through to steady-state production and beyond.</p>
+    </div>
+    <div class="member">
+      <div class="role">§ Engineering &amp; Build</div>
+      <h5><a href="westech.html" style="color:inherit;">Westech International ↗</a></h5>
+      <div class="loc">Sydney · EPC / EPCM</div>
+      <p>Forty years of processing plant design, underground operations and infrastructure across six countries. Engineers, procures, constructs and commissions under Lionsbridge's operational direction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFFICES -->
+<section class="offices" id="contact">
+  <div class="section-num">§ 07<br/>Offices</div>
+  <div>
+    <h2>Four offices. <em>One standard.</em></h2>
+    <div class="grid">
+      <div class="o">
+        <span class="num">§ 01 · HQ</span>
+        <div class="city">Sydney <em>AU</em></div>
+        <div class="addr">Level 36<br/>Governor Phillip Tower<br/>1 Farrer Place<br/>Sydney NSW 2000</div>
+        <div class="t">+61 2 8823 3607</div>
+      </div>
+      <div class="o">
+        <span class="num">§ 02 · Capital</span>
+        <div class="city">London <em>UK</em></div>
+        <div class="addr">Mayfair<br/>Greater London<br/>United Kingdom</div>
+        <div class="t">+44 20 7946 0001</div>
+      </div>
+      <div class="o">
+        <span class="num">§ 03 · Sovereign</span>
+        <div class="city">Paris <em>FR</em></div>
+        <div class="addr">8ème arrondissement<br/>Paris<br/>République française</div>
+        <div class="t">+33 1 70 75 00 00</div>
+      </div>
+      <div class="o">
+        <span class="num">§ 04 · Execution</span>
+        <div class="city">Dubai <em>UAE</em></div>
+        <div class="addr">DIFC<br/>Dubai<br/>United Arab Emirates</div>
+        <div class="t">+971 4 000 0000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-block">
+  <div class="wrap">
+    <div class="ey">§ 08<br/>Briefing</div>
+    <div>
+      <h2>Speak to the <em>operator.</em></h2>
+      <p style="font-size: 18px; line-height: 1.6; color: rgba(245,241,232,0.7); max-width: 640px; margin: 0 0 36px;">For capital questions, speak to <a href="investments.html" style="color:var(--lb-gold); border-bottom:1px solid var(--lb-gold);">Lionsbridge Investments</a>. For engineering, speak to <a href="westech.html" style="color:var(--lb-gold); border-bottom:1px solid var(--lb-gold);">Westech International</a>. For operational matters, the board, the sovereign or the asset itself — speak to us.</p>
+      <div class="row">
+        <a href="mailto:info@lionsbridge.com.au" class="primary">Request briefing</a>
+        <a href="#projects" class="secondary">View portfolio →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="grid">
+    <div class="brand">
+      <div class="mark">Lionsbridge</div>
+      <div class="tag">A Wesson Group Company</div>
+      <p>The operating company of the Wesson Group. We run the projects Investments sponsors and Westech builds.</p>
+    </div>
+    <div class="col">
+      <h6>Firm</h6>
+      <a href="#about">About us</a>
+      <a href="#management">Management</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+    </div>
+    <div class="col">
+      <h6>Wesson Group</h6>
+      <a href="investments.html">Lionsbridge Investments ↗</a>
+      <a href="westech.html">Westech International ↗</a>
+      <a href="#management">Group structure</a>
+    </div>
+    <div class="col">
+      <h6>Offices</h6>
+      <a href="#contact">Sydney · HQ</a>
+      <a href="#contact">London</a>
+      <a href="#contact">Paris</a>
+      <a href="#contact">Dubai</a>
+    </div>
+    <div class="col">
+      <h6>Contact</h6>
+      <a href="mailto:info@lionsbridge.com.au">info@lionsbridge.com.au</a>
+      <a href="tel:+61288233607">+61 2 8823 3607</a>
+      <a href="https://www.lionsbridge.com.au">lionsbridge.com.au</a>
+    </div>
+  </div>
+  <div class="rule">
+    <span>© MMXXVI · Lionsbridge · A Wesson Group Company</span>
+    <span class="g">Est. 1984 · Sydney</span>
+    <span>lionsbridge.com.au</span>
+  </div>
+</footer>
+
+</body>
+</html>

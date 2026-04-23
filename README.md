@@ -1,25 +1,54 @@
-# CODING AGENTS: READ THIS FIRST
+# Wesson Group — Web & Brand Package
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+Static HTML websites and stationery templates for the three Wesson Group companies: Lionsbridge Investments (London), Lionsbridge (Sydney, operator), and Westech International (Sydney, engineering).
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+## Structure
 
-## What you should do — IMPORTANT
+```
+public/                          ← deploy this folder to any static host
+├── index.html                   ← hub page, links to everything
+├── lionsbridge.html             ← Lionsbridge operator site
+├── investments.html             ← Lionsbridge Investments site
+├── westech.html                 ← Westech International site
+├── assets/                      ← images used by the sites
+├── templates/                   ← 9 HTML stationery templates (A4 print-ready)
+├── docx/                        ← 9 editable Word documents
+└── pptx/                        ← 3 PowerPoint decks (letter/memo/report per brand)
 
-**Read the chat transcripts first.** There are 3 chat transcript(s) in `chats/`. The transcripts show the full back-and-forth between the user and the design assistant — they tell you **what the user actually wants** and **where they landed** after iterating. Don't skip them. The final HTML files are the output, but the chat is where the intent lives.
+wesson-group-site.zip            ← bundled public/ folder, ready to drag-drop deploy
+netlify.toml                     ← Netlify deploy config (publish = "public")
+```
 
-**Find the primary design file under `project/` and read it top to bottom.** The chat transcripts will tell you which file the user was last iterating on. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+## Deploy to Netlify
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+**Option 1 — Drag & drop (fastest, no account needed)**
+1. Download `wesson-group-site.zip` from this repo
+2. Unzip it
+3. Drag the `public/` folder onto https://app.netlify.com/drop
+4. Netlify returns a live URL instantly
 
-## About the design files
+**Option 2 — Connect this repo to Netlify (auto-deploy on every commit)**
+1. Log into Netlify
+2. Click "Add new site" → "Import an existing project" → choose GitHub → pick this repo
+3. Netlify reads `netlify.toml` and publishes `public/` automatically
+4. Every push to `main` re-deploys
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
+## Local preview
 
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
+```bash
+cd public && python3 -m http.server 8000
+# then open http://localhost:8000
+```
 
-## Bundle contents
+## Editing
 
-- `README.md` — this file
-- `chats/` — conversation transcripts (read these!)
-- `project/` — the `Lionsbridge Branding` project files (HTML prototypes, assets, components)
+- **Websites** — HTML/CSS in `public/*.html`. Brand tokens at the top of each file (navy + gold, or red + cream for Westech).
+- **HTML templates** — `public/templates/*.html`, print-ready A4 with `@page { size: A4; margin: 0 }`.
+- **Word docs** — `public/docx/*.docx`, open in Word / Pages / Google Docs and edit normally.
+- **PowerPoint decks** — `public/pptx/*.pptx`, open in PowerPoint / Keynote / Google Slides.
+
+## Brand palettes
+
+- **Lionsbridge Investments** (Sponsor, London) — Navy `#1F2347` + Gold `#C9A35A` · Cormorant Garamond / Inter
+- **Lionsbridge** (Operator, Sydney) — Navy `#1F2347` + Gold `#C9A35A` · Cormorant Garamond / Inter
+- **Westech International** (Engineering, Sydney) — Red `#B23621` + Cream `#F8EAC6` · Cinzel / Poppins

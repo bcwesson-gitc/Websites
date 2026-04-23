@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lionsbridge Investments — Letterhead</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#1F2347; --navy-ink:#0E1125; --gold:#C9A35A; --gold-deep:#A8853F;
+  --paper:#FAF7F0; --cream:#F5F1E8; --graphite:#3A3A42; --stone:#8A8578;
+  --line:rgba(31,35,71,0.12);
+  --font-display:"Cormorant Garamond", Georgia, serif;
+  --font-body:"Inter", sans-serif;
+  --font-mono:"JetBrains Mono", monospace;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; }
+body { background:#e6e3dd; font-family:var(--font-body); color:var(--navy-ink); padding:30px 20px; -webkit-font-smoothing:antialiased; }
+.page { width:210mm; min-height:297mm; margin:0 auto; background:var(--paper); position:relative; box-shadow:0 18px 50px -20px rgba(0,0,0,.25); display:flex; flex-direction:column; overflow:hidden; }
+@media print { body{background:#fff;padding:0;} .page{box-shadow:none;} }
+
+/* Header — sovereign ledger motif */
+.head { padding: 18mm 20mm 10mm; position: relative; border-bottom: 1px solid var(--line); }
+.head .topline { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 22px; }
+.head .topline .grp { color: var(--gold-deep); }
+.head .topline .vol { color: var(--stone); }
+.head .mark { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 42px; color: var(--navy); letter-spacing: -0.01em; line-height: 1; }
+.head .sub { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); margin-top: 10px; }
+.head .rule { margin-top: 14px; height: 2px; background: var(--gold); width: 48px; }
+.head .addr { position: absolute; top: 18mm; right: 20mm; text-align: right; font-size: 9pt; line-height: 1.55; color: var(--graphite); }
+.head .addr .l { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 4px; }
+
+/* Body */
+.body { padding: 12mm 20mm 8mm; flex: 1; }
+.body .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 10mm; }
+.body .meta-row .block { font-size: 9pt; line-height: 1.55; }
+.body .meta-row .block .k { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px; }
+.body .meta-row .block .v { color: var(--graphite); }
+.body .subject { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 22pt; color: var(--navy); letter-spacing: -0.01em; line-height: 1.15; margin: 0 0 16px; max-width: 140mm; }
+.body .classification { display: inline-block; font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-deep); border: 1px solid var(--gold); padding: 4px 10px; margin-bottom: 14px; }
+.body .copy p { margin: 0 0 12px; font-size: 10.5pt; line-height: 1.7; color: var(--graphite); }
+.body .copy p:first-child::first-line { font-variant: small-caps; letter-spacing: 0.02em; }
+.body .sign { margin-top: 18mm; }
+.body .sign .yours { font-family: var(--font-display); font-style: italic; font-size: 12pt; color: var(--navy); margin-bottom: 18mm; }
+.body .sign .name { font-family: var(--font-display); font-weight: 500; font-size: 14pt; color: var(--navy); letter-spacing: -0.005em; }
+.body .sign .role { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-deep); margin-top: 4px; }
+
+/* Footer */
+.foot { border-top: 1px solid var(--gold); padding: 7mm 20mm 10mm; background: var(--cream); display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; font-size: 8pt; line-height: 1.5; color: var(--graphite); }
+.foot .col .k { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 4px; }
+.foot .bar { grid-column: 1 / -1; padding-top: 10px; margin-top: 4px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--stone); }
+.foot .bar .g { color: var(--gold-deep); }
+
+/* Ornamental § */
+.glyph { position: absolute; right: 20mm; bottom: 80mm; font-family: var(--font-display); font-style: italic; font-size: 220px; color: rgba(201,163,90,0.06); line-height: 1; pointer-events: none; user-select: none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <div class="topline">
+      <span class="grp">§ The Wesson Group · Sponsor &amp; Capital</span>
+      <span class="vol">Vol. III · Fol. 0142 · MMXXVI</span>
+    </div>
+    <div class="mark">Lionsbridge</div>
+    <div class="sub">Investments · A Wesson Group Company</div>
+    <div class="rule"></div>
+    <div class="addr">
+      <div class="l">§ Registered office</div>
+      Mayfair, Greater London<br/>
+      United Kingdom · W1K 3AA<br/>
+      +44 20 7946 0001<br/>
+      capital@lionsbridgeinvestments.co.uk
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="meta-row">
+      <div class="block">
+        <div class="k">§ Addressee</div>
+        <div class="v">
+          [Recipient name]<br/>
+          [Title / Role]<br/>
+          [Organisation]<br/>
+          [Street address]<br/>
+          [City · Postcode · Country]
+        </div>
+      </div>
+      <div class="block" style="text-align: right;">
+        <div class="k">§ Reference · Date</div>
+        <div class="v">
+          Ref. LBI/[YY]/[NNN]<br/>
+          [Day] [Month] MMXXVI<br/>
+          Your ref. [—]<br/>
+          Our ref. [—]
+        </div>
+      </div>
+    </div>
+
+    <span class="classification">§ Private &amp; confidential</span>
+    <h1 class="subject">Re: [Subject line — subject line italicised for sovereign or investor correspondence.]</h1>
+
+    <div class="copy">
+      <p>Dear [Mr / Madam / Name],</p>
+      <p>[Opening paragraph — establish the context of the correspondence, the reference being made, and the standing of the parties. Lionsbridge Investments letters are short, declarative, and carry the authority of a sponsor rather than a broker. One idea per paragraph.]</p>
+      <p>[Middle paragraph — set out the substantive matter: the proposal, the decision, the term, or the instruction. Where figures are quoted, use tabular lining numerals. Where a project is named, italicise the asset (e.g. <em>Tirek &amp; Amesmessa</em>).]</p>
+      <p>[Closing paragraph — state what is required from the recipient and the timeline against which it is required. Name the Lionsbridge principal responsible for the follow-up.]</p>
+      <p>We remain at your disposal for any clarification.</p>
+    </div>
+
+    <div class="sign">
+      <div class="yours">Yours faithfully,</div>
+      <div class="name">[Principal name]</div>
+      <div class="role">[Role] · Lionsbridge Investments</div>
+    </div>
+  </div>
+
+  <div class="glyph">§</div>
+
+  <div class="foot">
+    <div class="col"><div class="k">§ London · HQ</div>Mayfair<br/>Greater London<br/>W1K 3AA</div>
+    <div class="col"><div class="k">§ Group</div>Sydney AU<br/>Paris FR<br/>Dubai UAE</div>
+    <div class="col"><div class="k">§ Telephone</div>+44 20 7946 0001</div>
+    <div class="col"><div class="k">§ Web</div>lionsbridgeinvestments.co.uk<br/>capital@lionsbridgeinvestments.co.uk</div>
+    <div class="bar">
+      <span>Lionsbridge Investments Ltd · Registered in England &amp; Wales</span>
+      <span class="g">A Wesson Group Company · Est. MMXXIII</span>
+      <span>Page 1 of 1</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
