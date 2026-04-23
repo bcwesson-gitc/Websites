@@ -1,0 +1,57 @@
+/* Direction B — Institutional Navy (McKinsey / Bain restraint)
+   Navy dominant, dense, numbers-forward, tight grid, left-aligned. */
+.dB { background: #0E1125; color: #E8E2D1; font-family: var(--font-body); min-height: 1900px; }
+.dB .topbar { display: flex; justify-content: space-between; align-items: center; padding: 24px 56px; border-bottom: 1px solid rgba(201,163,90,0.18); }
+.dB .topbar img { height: 30px; filter: invert(1) hue-rotate(180deg) brightness(1.6); }
+.dB .topbar nav { display: flex; gap: 32px; font-size: 12px; letter-spacing: 0.04em; color: rgba(232,226,209,0.85); }
+.dB .topbar nav a.active { color: var(--lb-gold); }
+.dB .topbar .cta { background: var(--lb-gold); color: var(--lb-navy-ink); padding: 9px 18px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
+
+.dB .hero { padding: 100px 56px 80px; display: grid; grid-template-columns: 120px 1fr; gap: 48px; }
+.dB .hero .rail { display: flex; flex-direction: column; gap: 14px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(201,163,90,0.9); padding-top: 12px; border-top: 1px solid var(--lb-gold); align-self: start; }
+.dB .hero .rail span.n { color: var(--lb-gold); font-size: 11px; }
+.dB .hero .rail span { color: rgba(232,226,209,0.55); }
+.dB .hero h1 { font-family: var(--font-display); font-weight: 400; font-size: 96px; line-height: 0.98; letter-spacing: -0.018em; color: #F5F1E8; margin: 0; max-width: 1100px; }
+.dB .hero h1 em { font-style: italic; color: var(--lb-gold); }
+.dB .hero .sub { display: grid; grid-template-columns: 2fr 1fr; gap: 80px; margin-top: 60px; align-items: start; }
+.dB .hero .sub p { font-size: 16px; line-height: 1.65; color: rgba(232,226,209,0.75); max-width: 600px; margin: 0; }
+.dB .hero .sub .offices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; border-left: 1px solid rgba(201,163,90,0.3); padding-left: 24px; }
+.dB .hero .sub .offices .o { font-family: var(--font-display); font-size: 20px; color: #F5F1E8; }
+.dB .hero .sub .offices .o small { display:block; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(201,163,90,0.8); margin-top: 3px; }
+
+.dB .strip { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgba(201,163,90,0.25); border-bottom: 1px solid rgba(201,163,90,0.25); }
+.dB .strip .cell { padding: 38px 28px; border-right: 1px solid rgba(201,163,90,0.15); }
+.dB .strip .cell:last-child { border-right: 0; }
+.dB .strip .cell .l { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(232,226,209,0.5); margin-bottom: 14px; }
+.dB .strip .cell .v { font-family: var(--font-display); font-size: 44px; line-height: 1; color: var(--lb-gold); font-feature-settings: "lnum" 1, "tnum" 1; }
+.dB .strip .cell .c { font-size: 11px; color: rgba(232,226,209,0.6); margin-top: 10px; line-height: 1.5; }
+
+.dB .about { padding: 120px 56px; display: grid; grid-template-columns: 120px 1fr 1fr; gap: 48px; }
+.dB .about .ey { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lb-gold); padding-top: 12px; border-top: 1px solid var(--lb-gold); align-self: start; }
+.dB .about h2 { font-family: var(--font-display); font-weight: 400; font-size: 48px; line-height: 1.1; color: #F5F1E8; margin: 0; letter-spacing: -0.01em; }
+.dB .about h2 em { font-style: italic; color: var(--lb-gold); }
+.dB .about .body p { font-size: 15px; line-height: 1.75; color: rgba(232,226,209,0.75); margin: 0 0 18px; }
+.dB .about .body p strong { color: #F5F1E8; font-weight: 500; }
+
+.dB .proj { padding: 0 56px 120px; }
+.dB .proj .head { display: grid; grid-template-columns: 120px 1fr auto; gap: 48px; align-items: baseline; margin-bottom: 48px; }
+.dB .proj .head .ey { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lb-gold); padding-top: 12px; border-top: 1px solid var(--lb-gold); }
+.dB .proj h2 { font-family: var(--font-display); font-weight: 400; font-size: 52px; color: #F5F1E8; margin: 0; letter-spacing: -0.012em; line-height: 1.05; }
+.dB .proj h2 em { font-style: italic; color: var(--lb-gold); }
+.dB .proj .all { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lb-gold); }
+
+.dB .table { border-top: 1px solid rgba(201,163,90,0.3); }
+.dB .row { display: grid; grid-template-columns: 60px 2fr 1.5fr 1fr 1fr 1fr 80px; gap: 24px; padding: 26px 0; border-bottom: 1px solid rgba(232,226,209,0.08); align-items: baseline; transition: background .2s; }
+.dB .row:hover { background: rgba(201,163,90,0.04); }
+.dB .row.head { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(232,226,209,0.5); padding: 18px 0; border-bottom: 1px solid rgba(201,163,90,0.3); }
+.dB .row .idx { font-family: var(--font-mono); font-size: 11px; color: var(--lb-gold); letter-spacing: 0.1em; }
+.dB .row .title { font-family: var(--font-display); font-size: 24px; color: #F5F1E8; }
+.dB .row .title em { font-style: italic; color: var(--lb-gold); font-size: 14px; display:block; font-family: var(--font-mono); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 4px; }
+.dB .row .country { font-size: 13px; color: rgba(232,226,209,0.7); }
+.dB .row .num { font-family: var(--font-display); font-size: 22px; color: #F5F1E8; font-feature-settings: "lnum" 1, "tnum" 1; }
+.dB .row .num small { color: rgba(232,226,209,0.5); font-size: 11px; font-family: var(--font-mono); letter-spacing: 0.08em; display:block; margin-top: 3px; text-transform: uppercase; }
+.dB .row .arrow { color: var(--lb-gold); font-size: 20px; }
+
+.dB footer { padding: 60px 56px 40px; border-top: 1px solid rgba(201,163,90,0.2); display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 40px; }
+.dB footer .col h4 { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lb-gold); margin: 0 0 16px; }
+.dB footer .col p, .dB footer .col a { font-size: 13px; color: rgba(232,226,209,0.7); line-height: 1.7; display: block; }

@@ -1,0 +1,32 @@
+/* Shared stationery scaffold — A4, print-ready */
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: #e6e3dd; font-family: var(--font-body); -webkit-font-smoothing: antialiased; padding: 40px 20px; }
+.page {
+  width: 210mm; min-height: 297mm;
+  margin: 0 auto 24px;
+  background: var(--paper);
+  position: relative;
+  box-shadow: 0 18px 50px -20px rgba(0,0,0,0.25);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+@media print {
+  body { background: #fff; padding: 0; }
+  .page { box-shadow: none; margin: 0; }
+}
+.page-inner { flex: 1; display: flex; flex-direction: column; padding: 22mm 20mm 18mm; }
+
+/* Shared type primitives */
+.mono { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; }
+.serif { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.012em; }
+
+/* Letter body */
+.body-copy p { margin: 0 0 13px; font-size: 10.5pt; line-height: 1.65; }
+.body-copy p:last-child { margin-bottom: 0; }
+
+/* Memo fields */
+.fields { display: grid; grid-template-columns: 90px 1fr; gap: 6px 24px; font-size: 9.5pt; padding: 14px 0; }
+.fields .k { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; padding-top: 3px; }
+.fields .v { font-size: 10pt; }

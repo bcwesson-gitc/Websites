@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Westech International — Letterhead</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --wt-red:#B23621; --wt-red-deep:#8F2514; --wt-red-bright:#C64733; --wt-red-deeper:#6F1C0F;
+  --wt-ink:#1C1918; --wt-charcoal:#2F2A27; --wt-body:#3A3330; --wt-stone:#6A6360;
+  --wt-panel:#EEEAE3; --wt-paper:#F6F2EC; --wt-line:#D9D3CA;
+  --wt-cream:#F8EAC6; --wt-gold:#E7B92F; --wt-orange:#C55736;
+  --font-display:"Cinzel", "Trajan Pro", Georgia, serif;
+  --font-body:"Poppins", sans-serif;
+  --font-mono:"JetBrains Mono", monospace;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; }
+body { background:#dcd6cc; font-family:var(--font-body); color:var(--wt-body); padding:30px 20px; -webkit-font-smoothing:antialiased; }
+.page { width:210mm; min-height:297mm; margin:0 auto; background:var(--wt-paper); position:relative; box-shadow:0 18px 50px -20px rgba(0,0,0,.28); display:flex; flex-direction:column; overflow:hidden; }
+@media print { body{background:#fff;padding:0;} .page{box-shadow:none;} }
+
+/* Sunrise stripes */
+.stripes { height: 12mm; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; }
+.stripes .s { height: 100%; }
+.stripes .s1 { background: var(--wt-red-deeper); }
+.stripes .s2 { background: var(--wt-red); }
+.stripes .s3 { background: var(--wt-orange); }
+.stripes .s4 { background: var(--wt-cream); }
+
+/* Header */
+.head { padding: 10mm 20mm 8mm; display: grid; grid-template-columns: 1fr auto; align-items: flex-start; border-bottom: 1px solid var(--wt-line); }
+.head .mark { }
+.head .mark .word { font-family: var(--font-display); font-weight: 600; font-size: 40px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--wt-charcoal); line-height: 1; }
+.head .mark .word em { color: var(--wt-red); font-style: normal; }
+.head .mark .intl { font-family: var(--font-display); font-weight: 500; font-size: 16px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wt-red); margin-top: 10px; }
+.head .mark .sub { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wt-stone); margin-top: 8px; }
+.head .addr { text-align: right; font-size: 9pt; line-height: 1.5; color: var(--wt-body); }
+.head .addr .l { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wt-red); margin-bottom: 4px; }
+
+/* Body */
+.body { padding: 10mm 20mm 6mm; flex: 1; }
+.body .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 10mm; }
+.body .meta-row .block { font-size: 9pt; line-height: 1.5; }
+.body .meta-row .block .k { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wt-red); margin-bottom: 6px; }
+.body .meta-row .block .v { color: var(--wt-body); }
+.body .proj { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 10mm; padding: 10px 0; border-top: 1px solid var(--wt-red); border-bottom: 1px solid var(--wt-line); }
+.body .proj .f { font-size: 8.5pt; }
+.body .proj .f .k { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wt-red); margin-bottom: 3px; }
+.body .proj .f .v { font-family: var(--font-display); font-weight: 500; font-size: 14px; color: var(--wt-charcoal); letter-spacing: 0.04em; text-transform: uppercase; }
+.body .subject { font-family: var(--font-body); font-weight: 600; font-size: 16pt; color: var(--wt-charcoal); letter-spacing: -0.005em; line-height: 1.25; margin: 0 0 14px; }
+.body .tag { display: inline-block; font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.24em; text-transform: uppercase; color: #fff; background: var(--wt-red); padding: 4px 10px; margin-bottom: 14px; }
+.body .copy p { margin: 0 0 12px; font-size: 10.5pt; line-height: 1.65; color: var(--wt-body); }
+.body .sign { margin-top: 14mm; }
+.body .sign .yours { font-size: 10.5pt; margin-bottom: 16mm; }
+.body .sign .name { font-family: var(--font-body); font-weight: 600; font-size: 12pt; color: var(--wt-charcoal); }
+.body .sign .role { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wt-red); margin-top: 4px; }
+
+/* Footer red band */
+.foot { background: var(--wt-panel); padding: 7mm 20mm 0; }
+.foot .cols { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; padding-bottom: 7mm; font-size: 8pt; line-height: 1.5; color: var(--wt-body); }
+.foot .cols .k { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wt-red); margin-bottom: 4px; }
+.redbar { background: var(--wt-red); color: #fff; padding: 4mm 20mm; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.22em; text-transform: uppercase; }
+.redbar .mid { color: var(--wt-cream); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="stripes"><div class="s s1"></div><div class="s s2"></div><div class="s s3"></div><div class="s s4"></div></div>
+
+  <div class="head">
+    <div class="mark">
+      <div class="word">WES<em>TECH</em></div>
+      <div class="intl">International</div>
+      <div class="sub">§ Engineering &amp; Build · A Wesson Group Co.</div>
+    </div>
+    <div class="addr">
+      <div class="l">§ Head office</div>
+      Level [—], [Street address]<br/>
+      Sydney NSW 2000 · Australia<br/>
+      +61 2 [—] [—]<br/>
+      info@westech.com.au
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="meta-row">
+      <div class="block">
+        <div class="k">§ Addressee</div>
+        <div class="v">
+          [Recipient name]<br/>
+          [Title / Role]<br/>
+          [Client / Regulator / Vendor]<br/>
+          [Address]<br/>
+          [City · Country]
+        </div>
+      </div>
+      <div class="block" style="text-align: right;">
+        <div class="k">§ Reference · Date</div>
+        <div class="v">
+          Our ref. WT-[PRJ]-[YY]-[NNN]<br/>
+          Your ref. [—]<br/>
+          [DD Month YYYY]<br/>
+          Revision. 0
+        </div>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="f"><div class="k">Project</div><div class="v">[Code]</div></div>
+      <div class="f"><div class="k">Discipline</div><div class="v">[Disc.]</div></div>
+      <div class="f"><div class="k">Phase</div><div class="v">[Phase]</div></div>
+      <div class="f"><div class="k">Contract</div><div class="v">[EPC / EPCM]</div></div>
+    </div>
+
+    <span class="tag">§ Technical correspondence</span>
+    <h1 class="subject">Subject: [Technical subject line, clear and concise]</h1>
+
+    <div class="copy">
+      <p>Dear [Mr / Ms / Name],</p>
+      <p>[Opening — state the reference documents, drawings or prior correspondence. Westech letters are technical and direct: no ornament, no italicised flourishes. One idea per paragraph.]</p>
+      <p>[Middle — set out the technical position, the query, or the recommendation. Reference drawing numbers, specification clauses or standards (AS/NZS, ISO, ASME, JORC) explicitly. Attach calculations or mark-ups under separate cover.]</p>
+      <p>[Closing — state the required action, the responsible party, and the deadline. Confirm the distribution and the next communication.]</p>
+      <p>Should you require clarification, please contact the undersigned or the nominated project lead.</p>
+    </div>
+
+    <div class="sign">
+      <div class="yours">Yours sincerely,</div>
+      <div class="name">[Engineer name, discipline qualification]</div>
+      <div class="role">[Role] · Westech International</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="cols">
+      <div><div class="k">§ Sydney · HQ</div>Level [—], [Street]<br/>NSW 2000, Australia</div>
+      <div><div class="k">§ Offices</div>Perth · Brisbane<br/>London · Dubai · Paris</div>
+      <div><div class="k">§ Phone</div>+61 2 [—] [—]<br/>ABN [—] [—] [—] [—]</div>
+      <div><div class="k">§ Web</div>westech.com.au<br/>info@westech.com.au</div>
+    </div>
+  </div>
+  <div class="redbar">
+    <span>Westech International Pty Ltd</span>
+    <span class="mid">A Wesson Group Company · Est. [YYYY]</span>
+    <span>Page 1 of 1</span>
+  </div>
+</div>
+</body>
+</html>

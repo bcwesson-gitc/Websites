@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lionsbridge — Report Cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#1F2347; --navy-ink:#0E1125; --gold:#C9A35A; --gold-bright:#D9B574; --gold-deep:#A8853F;
+  --paper:#FAF7F0; --cream:#F5F1E8; --bone:#E8E2D1; --graphite:#3A3A42; --stone:#8A8578;
+  --line:rgba(31,35,71,0.12);
+  --font-display:"Cormorant Garamond", Georgia, serif;
+  --font-body:"Inter", sans-serif;
+  --font-mono:"JetBrains Mono", monospace;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; }
+body { background:#e6e3dd; font-family:var(--font-body); padding:30px 20px; -webkit-font-smoothing:antialiased; }
+.page { width:210mm; min-height:297mm; margin:0 auto; background:var(--paper); color:var(--navy-ink); position:relative; box-shadow:0 18px 50px -20px rgba(0,0,0,.25); overflow:hidden; display:flex; flex-direction:column; }
+@media print { body{background:#fff;padding:0;} .page{box-shadow:none;} }
+
+/* Top band */
+.band { background: var(--navy); color: #fff; padding: 6mm 20mm; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; }
+.band .l { color: var(--gold); }
+.band .r { color: rgba(255,255,255,0.55); }
+
+.inner { padding: 16mm 20mm; flex: 1; display: flex; flex-direction: column; position: relative; }
+.inner::after { content:"§"; position:absolute; right:-20px; bottom:40mm; font-family:var(--font-display); font-style:italic; font-size:460px; color:rgba(201,163,90,0.08); line-height:1; pointer-events:none; }
+
+.mast { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 12mm; border-bottom: 1px solid var(--gold); }
+.mast .mark { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 40px; color: var(--navy); line-height: 1; letter-spacing: -0.012em; }
+.mast .mark .arm { display: block; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); margin-top: 8px; font-style: normal; }
+.mast .meta { text-align: right; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); line-height: 1.8; }
+
+.titleblock { margin-top: auto; padding: 10mm 0; position: relative; z-index: 2; }
+.titleblock .ey { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 22px; display: flex; gap: 14px; align-items: center; }
+.titleblock .ey::before { content:""; width:44px; height:1px; background: var(--gold); }
+.titleblock .kind { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 10px; }
+.titleblock h1 { font-family: var(--font-display); font-weight: 400; font-size: 72px; color: var(--navy); margin: 0 0 14px; line-height: 0.98; letter-spacing: -0.02em; }
+.titleblock h1 em { font-style: italic; color: var(--gold-deep); }
+.titleblock .sub { font-family: var(--font-display); font-style: italic; font-size: 20px; color: var(--graphite); max-width: 140mm; line-height: 1.4; }
+
+.grid { margin-top: 20mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-top: 12mm; border-top: 1px solid var(--gold); position: relative; z-index: 2; }
+.grid .f .k { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 8px; }
+.grid .f .v { font-family: var(--font-display); font-weight: 500; font-size: 22px; color: var(--navy); line-height: 1.1; letter-spacing: -0.005em; }
+.grid .f .v em { font-style: italic; color: var(--gold-deep); font-size: 14px; font-weight: 400; margin-left: 4px; }
+
+.ctrl { margin-top: 10mm; padding-top: 8mm; border-top: 1px solid var(--line); position: relative; z-index: 2; }
+.ctrl .hd { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 10px; }
+.ctrl table { width: 100%; border-collapse: collapse; }
+.ctrl th { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--stone); font-weight: 500; text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); }
+.ctrl td { font-size: 9pt; color: var(--graphite); padding: 8px 10px 8px 0; border-bottom: 1px dotted var(--line); font-family: var(--font-mono); letter-spacing: 0.04em; }
+
+.bottom { margin-top: 10mm; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 6mm; border-top: 1px solid var(--gold); font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--stone); position: relative; z-index: 2; }
+.bottom .g { color: var(--gold-deep); }
+.bottom .seal { width: 68px; height: 68px; border-radius: 50%; border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-style: italic; font-size: 40px; color: var(--gold-deep); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="band">
+    <span class="l">§ The Wesson Group · Operator &amp; Management</span>
+    <span class="r">Classification · Board · Confidential</span>
+  </div>
+
+  <div class="inner">
+    <div class="mast">
+      <div class="mark">Lionsbridge<span class="arm">Operating Company · Sydney</span></div>
+      <div class="meta">Vol. [—] · Fol. [000]<br/>MMXXVI</div>
+    </div>
+
+    <div class="titleblock">
+      <div class="ey">Asset · [Project] · [Country]</div>
+      <div class="kind">§ Operating Report · [Period]</div>
+      <h1>[Asset].<br/><em>[Period qualifier].</em></h1>
+      <p class="sub">[One-sentence descriptor — what the report covers, the period, and the audience it is prepared for.]</p>
+    </div>
+
+    <div class="grid">
+      <div class="f"><div class="k">§ Asset</div><div class="v">[Name]</div></div>
+      <div class="f"><div class="k">§ Jurisdiction</div><div class="v">[Country]</div></div>
+      <div class="f"><div class="k">§ Period</div><div class="v">Q[—] <em>MMXXVI</em></div></div>
+      <div class="f"><div class="k">§ Author</div><div class="v">[Name]</div></div>
+      <div class="f"><div class="k">§ Operator</div><div class="v">Lionsbridge</div></div>
+      <div class="f"><div class="k">§ Sponsor</div><div class="v">Lionsbridge <em>Investments</em></div></div>
+      <div class="f"><div class="k">§ Engineer</div><div class="v">Westech</div></div>
+      <div class="f"><div class="k">§ Circulation</div><div class="v">[Board]</div></div>
+    </div>
+
+    <div class="ctrl">
+      <div class="hd">§ Document control</div>
+      <table>
+        <thead><tr><th style="width:10%">Rev.</th><th style="width:18%">Date</th><th style="width:24%">Author</th><th style="width:24%">Reviewer</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>[DD · MM · YYYY]</td><td>[Initials]</td><td>[Initials]</td><td>Draft for review</td></tr>
+          <tr><td>B</td><td>[DD · MM · YYYY]</td><td>[Initials]</td><td>[Initials]</td><td>Board review</td></tr>
+          <tr><td>0</td><td>[DD · MM · YYYY]</td><td>[Initials]</td><td>[Initials]</td><td>Issued</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bottom">
+      <span>Ref. LB/RPT/[YY]/[NNN] · Rev. 0</span>
+      <span class="g">Prepared for Board · Do not circulate externally</span>
+      <div class="seal">§</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

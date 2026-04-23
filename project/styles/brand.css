@@ -1,0 +1,75 @@
+/* Lionsbridge Brand System */
+:root {
+  /* Core palette — from logo */
+  --lb-navy: #1F2347;
+  --lb-navy-deep: #14172E;
+  --lb-navy-ink: #0E1125;
+  --lb-gold: #C9A35A;
+  --lb-gold-bright: #D9B574;
+  --lb-gold-deep: #A8853F;
+
+  /* Neutrals */
+  --lb-cream: #F5F1E8;
+  --lb-paper: #FAF7F0;
+  --lb-bone: #E8E2D1;
+  --lb-stone: #8A8578;
+  --lb-graphite: #3A3A42;
+  --lb-line: rgba(31, 35, 71, 0.12);
+  --lb-line-dark: rgba(201, 163, 90, 0.22);
+
+  /* Type */
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+
+  /* Scale */
+  --fs-caption: 11px;
+  --fs-body: 15px;
+  --fs-lead: 18px;
+  --fs-h4: 22px;
+  --fs-h3: 32px;
+  --fs-h2: 48px;
+  --fs-h1: 72px;
+  --fs-display: 120px;
+}
+
+/* Typography primitives */
+.lb-eyebrow {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lb-gold);
+}
+.lb-eyebrow-dark { color: var(--lb-gold-deep); }
+
+.lb-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
+}
+.lb-h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h1); line-height: 1.02; letter-spacing: -0.015em; }
+.lb-h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h2); line-height: 1.05; letter-spacing: -0.012em; }
+.lb-h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3); line-height: 1.15; letter-spacing: -0.01em; }
+.lb-body { font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.55; color: var(--lb-graphite); font-weight: 400; }
+.lb-lead  { font-family: var(--font-body); font-size: var(--fs-lead); line-height: 1.5; color: var(--lb-graphite); font-weight: 400; }
+.lb-mono  { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.lb-rule { border: 0; height: 1px; background: var(--lb-line); margin: 0; }
+.lb-rule-gold { border: 0; height: 1px; background: var(--lb-gold); margin: 0; }
+
+/* Number / tabular */
+.lb-num { font-family: var(--font-display); font-variant-numeric: tabular-nums lining-nums; }
+
+/* Global resets within scoped pages */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body);
+  color: var(--lb-navy-ink);
+  background: var(--lb-paper);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }

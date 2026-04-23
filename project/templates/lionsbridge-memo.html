@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lionsbridge — Memorandum</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#1F2347; --navy-ink:#0E1125; --gold:#C9A35A; --gold-deep:#A8853F;
+  --paper:#FAF7F0; --cream:#F5F1E8; --graphite:#3A3A42; --stone:#8A8578;
+  --line:rgba(31,35,71,0.12);
+  --font-display:"Cormorant Garamond", Georgia, serif;
+  --font-body:"Inter", sans-serif;
+  --font-mono:"JetBrains Mono", monospace;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; }
+body { background:#e6e3dd; font-family:var(--font-body); color:var(--navy-ink); padding:30px 20px; -webkit-font-smoothing:antialiased; }
+.page { width:210mm; min-height:297mm; margin:0 auto; background:var(--paper); position:relative; box-shadow:0 18px 50px -20px rgba(0,0,0,.25); display:flex; flex-direction:column; overflow:hidden; }
+@media print { body{background:#fff;padding:0;} .page{box-shadow:none;} }
+
+/* Header split */
+.head { display: grid; grid-template-columns: 1fr auto; border-bottom: 2px solid var(--gold); }
+.head .l { padding: 14mm 20mm 8mm; }
+.head .l .mark { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 36px; color: var(--navy); letter-spacing: -0.012em; line-height: 1; }
+.head .l .arm { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); margin-top: 8px; }
+.head .r { background: var(--navy); color: #fff; padding: 14mm 20mm 8mm; text-align: right; min-width: 260px; }
+.head .r .word { font-family: var(--font-display); font-weight: 400; font-size: 40px; line-height: 1; letter-spacing: -0.01em; }
+.head .r .word em { font-style: italic; color: var(--gold); }
+.head .r .sub { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-top: 8px; }
+
+/* Distribution grid */
+.dist { padding: 8mm 20mm; display: grid; grid-template-columns: 100px 1fr 100px 1fr; gap: 8px 24px; border-bottom: 1px solid var(--gold); }
+.dist .k { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-deep); padding-top: 4px; }
+.dist .v { font-size: 10pt; color: var(--graphite); padding-bottom: 8px; border-bottom: 1px dotted var(--line); }
+
+.subject { padding: 8mm 20mm 0; }
+.subject .k { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px; }
+.subject h1 { font-family: var(--font-display); font-weight: 500; font-size: 26pt; color: var(--navy); margin: 0; line-height: 1.1; letter-spacing: -0.012em; }
+.subject h1 em { font-style: italic; color: var(--gold-deep); }
+
+.copy { padding: 10mm 20mm 6mm; flex: 1; }
+.copy h3 { font-family: var(--font-display); font-weight: 500; font-style: italic; font-size: 16pt; color: var(--navy); margin: 18px 0 8px; letter-spacing: -0.005em; }
+.copy h3:first-child { margin-top: 0; }
+.copy h3::before { content: "§ "; color: var(--gold-deep); font-style: normal; }
+.copy p { margin: 0 0 12px; font-size: 10.5pt; line-height: 1.7; color: var(--graphite); }
+.copy ol { padding-left: 18px; margin: 6px 0 12px; }
+.copy ol li { font-size: 10.5pt; line-height: 1.7; color: var(--graphite); padding-left: 6px; }
+
+/* Production figures inline panel */
+.figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); margin: 12px 0 18px; border: 1px solid var(--line); }
+.figs .fig { background: var(--cream); padding: 14px 16px; }
+.figs .fig .k { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 4px; }
+.figs .fig .v { font-family: var(--font-display); font-size: 20px; color: var(--navy); letter-spacing: -0.005em; font-weight: 500; font-feature-settings: "tnum"; }
+.figs .fig .v em { font-style: italic; font-size: 13px; color: var(--gold-deep); margin-left: 2px; }
+
+.decision { margin: 8mm 20mm 0; padding: 8mm 10mm; background: var(--navy); color: #fff; display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; align-items: baseline; }
+.decision .label { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+.decision .line { font-size: 10pt; color: rgba(255,255,255,0.88); line-height: 1.5; }
+.decision .line em { font-style: italic; color: var(--gold); }
+
+.foot { margin-top: auto; padding: 6mm 20mm 8mm; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--stone); border-top: 1px solid var(--line); }
+.foot .g { color: var(--gold-deep); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <div class="l">
+      <div class="mark">Lionsbridge</div>
+      <div class="arm">§ Operator &amp; Management · Sydney</div>
+    </div>
+    <div class="r">
+      <div class="word">Memo<em>randum</em></div>
+      <div class="sub">Ref. LB/MEM/[YY]/[NNN]</div>
+    </div>
+  </div>
+
+  <div class="dist">
+    <div class="k">To</div><div class="v">[Board / Exec / Management]</div>
+    <div class="k">Date</div><div class="v">[DD Month MMXXVI]</div>
+    <div class="k">From</div><div class="v">[Author · Role]</div>
+    <div class="k">Asset</div><div class="v">[Project name]</div>
+    <div class="k">CC</div><div class="v">[Distribution]</div>
+    <div class="k">Meeting</div><div class="v">[Board meeting / Date]</div>
+  </div>
+
+  <div class="subject">
+    <div class="k">§ Subject</div>
+    <h1>[Operational subject — <em>asset qualifier</em>.]</h1>
+  </div>
+
+  <div class="copy">
+    <h3>Position</h3>
+    <p>[Current operating position. State the asset, the quarter, and the headline against plan.]</p>
+
+    <div class="figs">
+      <div class="fig"><div class="k">Period</div><div class="v">Q[—] <em>MMXXVI</em></div></div>
+      <div class="fig"><div class="k">Production</div><div class="v">[—] <em>koz</em></div></div>
+      <div class="fig"><div class="k">AISC</div><div class="v">US$[—]</div></div>
+      <div class="fig"><div class="k">vs. plan</div><div class="v">[+/− —]%</div></div>
+    </div>
+
+    <h3>Management action</h3>
+    <ol>
+      <li>[Action one — specific, owned by a named executive, with timeline.]</li>
+      <li>[Action two — coordinated through Westech / Lionsbridge Investments where relevant.]</li>
+      <li>[Action three — escalation if outcome is not achieved by the stated date.]</li>
+    </ol>
+
+    <h3>Sovereign / counterparty</h3>
+    <p>[Status of the sovereign relationship, offtake counterparty, or regulator. Where a communication is required, name the interlocutor and the Lionsbridge principal who owns it.]</p>
+
+    <h3>Group coordination</h3>
+    <p>[Where the matter touches <em>Lionsbridge Investments</em> (capital) or <em>Westech</em> (engineering), identify the handoff, the owner on each side, and the resolution path.]</p>
+  </div>
+
+  <div class="decision">
+    <div class="label">§ Decision required</div><div class="line">[Resolution text]</div>
+    <div class="label">§ Authority</div><div class="line">Board / MD / Principal</div>
+    <div class="label">§ By</div><div class="line"><em>[DD Month MMXXVI]</em></div>
+  </div>
+
+  <div class="foot">
+    <span>Ref. LB/MEM/[YY]/[NNN] · Rev. 0</span>
+    <span class="g">Lionsbridge · Operating Company · Sydney</span>
+    <span>Page 1 of 1</span>
+  </div>
+</div>
+</body>
+</html>

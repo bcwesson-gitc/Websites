@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Westech International — A Wesson Group Company</title>
+<meta name="viewport" content="width=1440">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Westech brand — from capability statement */
+  --wt-red: #B23621;
+  --wt-red-deep: #8F2514;
+  --wt-red-bright: #C64733;
+  --wt-red-deeper: #6F1C0F;
+  --wt-ink: #1C1918;
+  --wt-charcoal: #2F2A27;
+  --wt-body: #3A3330;
+  --wt-stone: #6A6360;
+  --wt-panel: #EEEAE3;      /* warm stone panel */
+  --wt-paper: #F6F2EC;      /* off-white */
+  --wt-line: #D9D3CA;
+  --wt-cream: #F8EAC6;      /* from logo stripes */
+  --wt-gold: #E7B92F;
+  --wt-orange: #C55736;
+  --wt-sage: #C1BAA3;
+  --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-body: "Poppins", -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body);
+  color: var(--wt-body);
+  background: var(--wt-paper);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  font-weight: 400;
+  line-height: 1.55;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+h1, h2, h3, h4, h5 { font-family: var(--font-body); font-weight: 600; color: var(--wt-charcoal); letter-spacing: -0.005em; margin: 0; }
+
+/* LOGO MARK (SVG) */
+.logo-mark { display: inline-flex; align-items: center; gap: 10px; }
+.logo-mark svg { flex-shrink: 0; }
+.logo-mark .word { font-family: var(--font-display); font-weight: 600; font-size: 26px; letter-spacing: 0.02em; color: var(--wt-charcoal); line-height: 1; text-transform: uppercase; }
+.logo-mark.on-red .word { color: #fff; }
+
+/* GROUP BAR */
+.groupbar {
+  background: var(--wt-ink);
+  color: rgba(246,242,236,0.75);
+  padding: 11px 56px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase;
+  border-bottom: 3px solid var(--wt-red);
+  position: sticky; top: 0; z-index: 50;
+}
+.groupbar .lbl { color: var(--wt-red-bright); font-weight: 500; }
+.groupbar .row { display: flex; gap: 28px; }
+.groupbar .row a { transition: color .15s; display: flex; gap: 8px; align-items: center; }
+.groupbar .row a:hover { color: #fff; }
+.groupbar .row a .role { color: rgba(246,242,236,0.4); }
+.groupbar .row a.self { color: var(--wt-red-bright); }
+.groupbar .row a.self .role { color: var(--wt-red); }
+
+/* TOPBAR */
+.topbar {
+  position: sticky; top: 37px; z-index: 40;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 56px;
+  background: rgba(246, 242, 236, 0.96);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--wt-line);
+}
+.topbar nav { display: flex; gap: 36px; font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--wt-charcoal); text-transform: uppercase; letter-spacing: 0.06em; }
+.topbar nav a { position: relative; padding: 6px 0; transition: color .15s; }
+.topbar nav a:hover { color: var(--wt-red); }
+.topbar .cta { font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; background: var(--wt-red); padding: 10px 18px; transition: background .15s; }
+.topbar .cta:hover { background: var(--wt-red-deep); }
+
+/* HERO — photographic with red overlay block */
+.hero {
+  position: relative;
+  min-height: 680px;
+  background: #1a1210;
+  overflow: hidden;
+  padding: 110px 56px 90px;
+  color: #fff;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(110deg, rgba(14,10,8,0.5) 0%, rgba(14,10,8,0.2) 50%, rgba(14,10,8,0.55) 100%),
+    url('../uploads/westech-p1.png');
+  background-size: cover;
+  background-position: center 20%;
+  filter: saturate(1.1) contrast(1.05);
+}
+.hero-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(178,54,33,0.0) 0%, rgba(14,10,8,0.55) 80%);
+}
+.hero-content { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; max-width: 1440px; }
+.hero-block {
+  background: var(--wt-red);
+  padding: 52px 48px 54px;
+  position: relative;
+  box-shadow: 0 40px 60px -20px rgba(0,0,0,0.4);
+}
+.hero-block::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 6px; height: 54px; background: var(--wt-gold);
+}
+.hero-block .eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 28px; display: flex; gap: 14px; align-items: center; }
+.hero-block .eyebrow::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,0.25); }
+.hero-block h1 { font-family: var(--font-body); font-weight: 700; font-size: 62px; line-height: 1.04; color: #fff; text-transform: uppercase; letter-spacing: -0.015em; margin: 0 0 24px; }
+.hero-block h1 .tone { display: block; color: var(--wt-cream); font-weight: 300; }
+.hero-block p { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.9); margin: 0; max-width: 460px; }
+.hero-meta {
+  align-self: end; padding-bottom: 14px; color: #fff;
+}
+.hero-meta .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 36px; border-top: 2px solid rgba(255,255,255,0.3); padding-top: 28px; }
+.hero-meta .stat .n { font-family: var(--font-body); font-weight: 300; font-size: 54px; line-height: 1; color: #fff; font-feature-settings: "tnum" 1, "lnum" 1; }
+.hero-meta .stat .n em { font-style: normal; color: var(--wt-gold); font-weight: 500; font-size: 38px; }
+.hero-meta .stat .l { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.72); margin-top: 10px; }
+
+/* SECTION FRAMEWORK */
+section { padding: 100px 56px; }
+.container { max-width: 1440px; margin: 0 auto; }
+.sec-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--wt-red); margin-bottom: 10px; font-weight: 500; display: flex; align-items: center; gap: 12px; }
+.sec-label::before { content: ""; width: 28px; height: 2px; background: var(--wt-red); }
+.sec-title { font-family: var(--font-body); font-weight: 700; font-size: 48px; line-height: 1.05; text-transform: uppercase; letter-spacing: -0.015em; color: var(--wt-charcoal); margin: 0 0 20px; max-width: 900px; }
+.sec-title em { font-style: normal; color: var(--wt-red); font-weight: 300; }
+.sec-intro { font-size: 17px; line-height: 1.6; color: var(--wt-body); max-width: 720px; margin: 0; }
+
+/* ABOUT */
+.about { background: var(--wt-paper); padding-top: 90px; padding-bottom: 40px; }
+.about .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 80px; }
+.about h2 { font-family: var(--font-body); font-weight: 700; font-size: 40px; line-height: 1.1; text-transform: uppercase; color: var(--wt-red); margin: 0 0 26px; letter-spacing: -0.01em; }
+.about .body p { font-size: 15px; line-height: 1.75; color: var(--wt-body); margin: 0 0 16px; max-width: 620px; }
+.about .body p b { color: var(--wt-charcoal); font-weight: 600; }
+.about .pullquote {
+  border-left: 4px solid var(--wt-red);
+  padding: 4px 0 4px 24px;
+  margin: 30px 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--wt-charcoal);
+  font-weight: 500;
+  max-width: 580px;
+}
+
+/* NUMBERS BAND */
+.numbers { background: var(--wt-panel); padding: 70px 56px; }
+.numbers .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; max-width: 1440px; margin: 0 auto; }
+.numbers .n { font-family: var(--font-body); font-weight: 300; font-size: 68px; line-height: 1; color: var(--wt-charcoal); font-feature-settings: "tnum" 1, "lnum" 1; }
+.numbers .n em { font-style: normal; font-weight: 500; color: var(--wt-red); font-size: 46px; }
+.numbers .l { font-family: var(--font-body); font-size: 13px; color: var(--wt-body); margin-top: 14px; line-height: 1.5; max-width: 220px; }
+
+/* SERVICES — 3 pillars, flat industrial cards */
+.services { padding: 110px 56px; background: var(--wt-paper); }
+.services .hd { margin-bottom: 60px; }
+.services .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--wt-line); border: 1px solid var(--wt-line); }
+.services .card {
+  background: var(--wt-paper);
+  padding: 40px 36px 36px;
+  display: flex; flex-direction: column;
+  min-height: 460px;
+  border-top: 4px solid var(--wt-red);
+  transition: background .2s;
+}
+.services .card:hover { background: #fff; }
+.services .card .n { font-family: var(--font-mono); font-size: 10px; color: var(--wt-red); letter-spacing: 0.2em; margin-bottom: 16px; font-weight: 500; }
+.services .card h3 { font-family: var(--font-body); font-weight: 700; font-size: 26px; color: var(--wt-charcoal); margin: 0 0 14px; text-transform: uppercase; letter-spacing: -0.01em; }
+.services .card p { font-size: 14px; line-height: 1.65; color: var(--wt-body); margin: 0 0 20px; }
+.services .card ul { list-style: none; padding: 0; margin: auto 0 0; border-top: 1px solid var(--wt-line); padding-top: 18px; }
+.services .card ul li { font-size: 13px; color: var(--wt-body); padding: 4px 0; display: flex; gap: 10px; align-items: flex-start; }
+.services .card ul li::before { content: "▸"; color: var(--wt-red); font-size: 10px; padding-top: 4px; flex-shrink: 0; }
+
+/* CAPABILITIES — panel with tabulated list */
+.caps { background: var(--wt-panel); }
+.caps .wrap { display: grid; grid-template-columns: 320px 1fr; gap: 72px; }
+.caps .hd p { font-size: 14px; line-height: 1.65; color: var(--wt-body); margin-top: 22px; }
+.caps .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--wt-line); border: 1px solid var(--wt-line); }
+.caps .item { background: var(--wt-panel); padding: 26px 28px; display: flex; gap: 20px; align-items: flex-start; }
+.caps .item .code { font-family: var(--font-mono); font-size: 11px; color: var(--wt-red); letter-spacing: 0.1em; min-width: 28px; padding-top: 4px; }
+.caps .item h5 { font-family: var(--font-body); font-weight: 600; font-size: 15px; color: var(--wt-charcoal); margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.02em; }
+.caps .item p { font-size: 13px; line-height: 1.55; color: var(--wt-body); margin: 0; }
+
+/* PROJECTS — feature + register */
+.projects { background: var(--wt-paper); padding: 110px 56px; }
+.projects .hd { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; gap: 60px; flex-wrap: wrap; }
+.projects .hd .meta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wt-stone); }
+
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-bottom: 80px;
+  background: var(--wt-ink);
+}
+.feature .img { background: var(--wt-ink); position: relative; min-height: 480px; overflow: hidden; }
+.feature .img svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.feature .img .tag { position: absolute; top: 20px; left: 20px; font-family: var(--font-mono); font-size: 9px; color: var(--wt-gold); letter-spacing: 0.22em; text-transform: uppercase; background: rgba(0,0,0,0.5); padding: 6px 10px; }
+.feature .txt { background: var(--wt-red); color: #fff; padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; }
+.feature .txt .eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wt-cream); margin-bottom: 18px; }
+.feature .txt h3 { font-family: var(--font-body); font-weight: 700; font-size: 40px; color: #fff; text-transform: uppercase; line-height: 1.05; letter-spacing: -0.01em; margin: 0 0 16px; }
+.feature .txt p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.88); margin: 0 0 14px; max-width: 540px; }
+.feature .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 22px; }
+.feature .kpis .k .v { font-family: var(--font-body); font-weight: 500; font-size: 22px; color: var(--wt-gold); line-height: 1; font-feature-settings: "tnum" 1; }
+.feature .kpis .k .l { font-size: 10px; color: rgba(255,255,255,0.7); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 6px; font-family: var(--font-mono); }
+
+/* REGISTER */
+.regtable { border-top: 2px solid var(--wt-red); }
+.regrow {
+  display: grid;
+  grid-template-columns: 56px 1.3fr 1fr 1.6fr 110px;
+  gap: 32px;
+  padding: 28px 8px;
+  border-bottom: 1px solid var(--wt-line);
+  align-items: baseline;
+  transition: background .15s;
+}
+.regrow:hover { background: var(--wt-panel); }
+.regrow .idx { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em; color: var(--wt-red); font-weight: 500; }
+.regrow .name { font-family: var(--font-body); font-weight: 600; font-size: 19px; color: var(--wt-charcoal); letter-spacing: -0.005em; line-height: 1.2; text-transform: uppercase; }
+.regrow .name .sub { display: block; font-family: var(--font-body); font-size: 11px; color: var(--wt-red); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 5px; font-weight: 500; }
+.regrow .loc { font-family: var(--font-mono); font-size: 11px; color: var(--wt-stone); letter-spacing: 0.12em; text-transform: uppercase; }
+.regrow .scope { font-size: 13px; color: var(--wt-body); line-height: 1.55; }
+.regrow .metal { font-family: var(--font-mono); font-size: 10px; color: var(--wt-red); letter-spacing: 0.15em; text-transform: uppercase; text-align: right; font-weight: 500; }
+
+/* LEADERSHIP — portrait tiles with muted stripe */
+.leaders { background: var(--wt-panel); padding: 110px 56px; }
+.leaders .hd { margin-bottom: 60px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: end; }
+.leaders .hd p { font-size: 14px; line-height: 1.65; color: var(--wt-body); margin: 0; max-width: 460px; }
+
+.leaders .tier { margin-bottom: 40px; }
+.leaders .tier-hd { display: flex; align-items: baseline; gap: 20px; margin: 50px 0 22px; padding-bottom: 14px; border-bottom: 2px solid var(--wt-red); }
+.leaders .tier-hd .sn { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em; color: var(--wt-red); font-weight: 500; }
+.leaders .tier-hd h4 { font-family: var(--font-body); font-weight: 600; font-size: 22px; color: var(--wt-charcoal); margin: 0; text-transform: uppercase; letter-spacing: 0.01em; }
+
+.boardgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.boardgrid .p { background: var(--wt-paper); padding: 32px 30px; border-left: 3px solid var(--wt-red); }
+.boardgrid .p .role { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wt-red); margin-bottom: 16px; font-weight: 500; }
+.boardgrid .p h5 { font-family: var(--font-body); font-weight: 600; font-size: 24px; color: var(--wt-charcoal); margin: 0 0 4px; letter-spacing: -0.005em; text-transform: uppercase; }
+.boardgrid .p .cred { font-family: var(--font-mono); font-size: 10px; color: var(--wt-stone); letter-spacing: 0.08em; margin-bottom: 14px; }
+.boardgrid .p p { font-size: 13px; line-height: 1.6; color: var(--wt-body); margin: 0; }
+
+.techteam { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.techteam .p { background: var(--wt-paper); padding: 24px 22px; border-top: 2px solid var(--wt-red); }
+.techteam .p .role { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wt-red); margin-bottom: 10px; font-weight: 500; }
+.techteam .p h5 { font-family: var(--font-body); font-weight: 600; font-size: 17px; color: var(--wt-charcoal); margin: 0 0 4px; letter-spacing: -0.005em; text-transform: uppercase; }
+.techteam .p .cred { font-family: var(--font-mono); font-size: 9px; color: var(--wt-stone); letter-spacing: 0.08em; margin-bottom: 10px; line-height: 1.4; }
+.techteam .p p { font-size: 12px; line-height: 1.55; color: var(--wt-body); margin: 0; }
+
+/* GROUP SECTION */
+.group-section { background: var(--wt-paper); padding: 100px 56px; }
+.group-section .hd { text-align: center; margin-bottom: 54px; }
+.group-section .hd .sec-label { justify-content: center; }
+.group-section .hd .sec-label::before { display: none; }
+.group-section .hd .sec-title { margin: 0 auto; text-align: center; max-width: 640px; font-size: 40px; }
+.group-section .hd .sec-intro { margin: 20px auto 0; text-align: center; font-size: 15px; }
+
+.triangle {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--wt-line);
+  background: var(--wt-line);
+  gap: 1px;
+}
+.triangle .co { background: var(--wt-paper); padding: 36px 32px; display: flex; flex-direction: column; gap: 14px; position: relative; }
+.triangle .co.self { background: var(--wt-red); color: #fff; }
+.triangle .co .role { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wt-red); font-weight: 500; }
+.triangle .co.self .role { color: var(--wt-cream); }
+.triangle .co h5 { font-family: var(--font-body); font-weight: 700; font-size: 26px; color: var(--wt-charcoal); margin: 0; text-transform: uppercase; letter-spacing: -0.005em; }
+.triangle .co.self h5 { color: #fff; }
+.triangle .co h5 a { border-bottom: 2px solid var(--wt-red); padding-bottom: 2px; }
+.triangle .co .loc { font-family: var(--font-mono); font-size: 10px; color: var(--wt-stone); letter-spacing: 0.14em; text-transform: uppercase; }
+.triangle .co.self .loc { color: rgba(255,255,255,0.75); }
+.triangle .co p { font-size: 13px; line-height: 1.6; color: var(--wt-body); margin: 0; flex: 1; }
+.triangle .co.self p { color: rgba(255,255,255,0.9); }
+.triangle .co .marker { position: absolute; top: 20px; right: 20px; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; color: var(--wt-cream); text-transform: uppercase; }
+
+/* CTA */
+.cta {
+  background: var(--wt-ink);
+  color: #fff;
+  padding: 110px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.cta::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: url('../uploads/westech-p5.png');
+  background-size: cover; background-position: center 80%;
+  opacity: 0.18;
+  filter: grayscale(0.7) contrast(1.2);
+}
+.cta .wrap { position: relative; z-index: 2; max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: end; }
+.cta h2 { font-family: var(--font-body); font-weight: 700; font-size: 54px; line-height: 1.05; color: #fff; text-transform: uppercase; letter-spacing: -0.015em; margin: 0 0 20px; }
+.cta h2 em { font-style: normal; color: var(--wt-red-bright); font-weight: 300; }
+.cta .sec-label { color: var(--wt-red-bright); }
+.cta .sec-label::before { background: var(--wt-red-bright); }
+.cta p { font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.78); max-width: 560px; margin: 0 0 32px; }
+.cta p a { color: var(--wt-red-bright); border-bottom: 1px solid var(--wt-red-bright); padding-bottom: 1px; }
+.cta .actions { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.cta .primary { font-family: var(--font-body); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; background: var(--wt-red); padding: 16px 28px; transition: background .15s; }
+.cta .primary:hover { background: var(--wt-red-deep); }
+.cta .secondary { font-family: var(--font-body); font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; border-bottom: 2px solid var(--wt-red-bright); padding-bottom: 6px; }
+.cta .info {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 32px 32px;
+}
+.cta .info h5 { font-family: var(--font-body); font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wt-red-bright); margin: 0 0 18px; }
+.cta .info .row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 13px; color: rgba(255,255,255,0.85); }
+.cta .info .row:last-child { border-bottom: none; }
+.cta .info .row .k { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.18em; text-transform: uppercase; }
+
+/* RED FOOTER BAND (matches pdf footer) */
+.red-band {
+  background: var(--wt-red);
+  color: #fff;
+  padding: 22px 56px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.red-band .url { font-family: var(--font-body); font-weight: 500; font-size: 13px; letter-spacing: 0.22em; color: #fff; }
+
+/* FOOTER */
+footer.site { background: var(--wt-ink); color: rgba(246,242,236,0.7); padding: 68px 56px 28px; }
+footer.site .grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+footer.site .brand .tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wt-red-bright); margin-top: 14px; margin-bottom: 16px; }
+footer.site .brand p { font-size: 13px; line-height: 1.65; color: rgba(246,242,236,0.6); max-width: 280px; margin: 0; }
+footer.site .col h6 { font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wt-red-bright); margin: 0 0 18px; }
+footer.site .col a { font-size: 13px; color: rgba(246,242,236,0.7); line-height: 2; display: block; transition: color .15s; }
+footer.site .col a:hover { color: #fff; }
+footer.site .rule { padding-top: 22px; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(246,242,236,0.5); }
+footer.site .rule .g { color: var(--wt-red-bright); }
+</style>
+</head>
+<body>
+
+<!-- Logo SVG template — used everywhere -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="westech-mark" viewBox="0 0 64 54">
+    <!-- Layered sedimentary / sunrise stripes, matching the brand mark -->
+    <g>
+      <!-- Each stripe is a slight curve, stacked -->
+      <path d="M2 12 Q 20 6, 40 10 T 62 8 L 62 16 Q 42 18, 22 14 T 2 18 Z" fill="#B21E09"/>
+      <path d="M2 20 Q 20 14, 40 18 T 62 16 L 62 24 Q 42 26, 22 22 T 2 26 Z" fill="#C55736"/>
+      <path d="M2 28 Q 20 22, 40 26 T 62 24 L 62 32 Q 42 34, 22 30 T 2 34 Z" fill="#E7B92F"/>
+      <path d="M2 36 Q 20 30, 40 34 T 62 32 L 62 40 Q 42 42, 22 38 T 2 42 Z" fill="#F8EAC6"/>
+      <path d="M2 44 Q 20 38, 40 42 T 62 40 L 62 48 Q 42 50, 22 46 T 2 50 Z" fill="#C1BAA3"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- GROUP BAR -->
+<div class="groupbar">
+  <div class="lbl">◢ The Wesson Group</div>
+  <div class="row">
+    <a href="lionsbridge-investments-site.html">Lionsbridge Investments <span class="role">· Sponsor</span></a>
+    <a href="lionsbridge-site.html">Lionsbridge <span class="role">· Operator</span></a>
+    <a href="westech-site.html" class="self">Westech <span class="role">· Engineer</span></a>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <a href="#top" class="logo-mark">
+    <svg width="32" height="28" aria-label="Westech"><use href="#westech-mark"/></svg>
+    <span class="word">Westech</span>
+  </a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#projects">Projects</a>
+    <a href="#leaders">Team</a>
+    <a href="#group">Group</a>
+  </nav>
+  <a href="#contact" class="cta">Get in touch</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-block">
+      <div class="eyebrow">Capability</div>
+      <h1>Resource<br/>engineering.<br/><span class="tone">Underground to boardroom.</span></h1>
+      <p>Over four decades of technical delivery in the natural resources and energy sectors — from advanced exploration and feasibility, through EPC and EPCM construction, to long-term operational optimisation.</p>
+    </div>
+    <div class="hero-meta">
+      <div class="stat-row">
+        <div class="stat"><div class="n">40<em>+</em></div><div class="l">Years of delivery</div></div>
+        <div class="stat"><div class="n">4</div><div class="l">Continents · Europe, Australia, Africa, Asia-Pacific</div></div>
+        <div class="stat"><div class="n">3.5<em>km</em></div><div class="l">Deepest operated underground</div></div>
+        <div class="stat"><div class="n">11.2<em>Mt</em></div><div class="l">Largest plant delivered</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RED FOOTER BAND (transition) -->
+<div class="red-band">
+  <span class="logo-mark on-red">
+    <svg width="28" height="24" aria-label="Westech"><use href="#westech-mark"/></svg>
+    <span class="word">Westech</span>
+  </span>
+  <span class="url">WWW.WESTECH.COM.AU</span>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="wrap">
+      <div>
+        <div class="sec-label">◢ About us</div>
+        <h2>Cutting-edge<br/>technical solutions.</h2>
+      </div>
+      <div class="body">
+        <p><b>Westech International is committed to providing cutting-edge technical solutions that advance industry standards of engineering and design.</b> With a focus on innovation, we leverage over four decades of expertise in the natural resources and energy sectors to address the dynamic challenges faced by those industries.</p>
+        <p>Our mission is to be a comprehensive partner for operations, delivering innovative and sustainable solutions that drive exceptional performance and long-term success for our clients.</p>
+        <div class="pullquote">"Our founder Brian began his career working in some of the world's deepest and most complex mining operations — experiences that shaped Westech's understanding of the industry and inspired the mobilisation of some of the brightest minds in the field."</div>
+        <p>From those beginnings, Westech has grown into a trusted name in mining and energy solutions. Our team — highly skilled engineers, metallurgists, geologists, environmental scientists, schedulers and procurement specialists — has successfully designed, built and operated mines across Europe, Australia, Africa and the Asia-Pacific region.</p>
+        <p>As part of the Wesson Group, Westech sits alongside <b>Lionsbridge Investments</b> (sponsor &amp; capital, London) and <b>Lionsbridge</b> (operator &amp; management, Sydney). Our role is the technical bench: EPC and EPCM delivery on Group-mandated projects, and engagement on external mandates alongside.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers">
+  <div class="grid">
+    <div><div class="n">4</div><div class="l">Continents of delivered engineering</div></div>
+    <div><div class="n">3.5<em>km</em></div><div class="l">Below surface · deepest operated</div></div>
+    <div><div class="n">8<em>×</em></div><div class="l">Refrigeration plants designed &amp; installed</div></div>
+    <div><div class="n">JORC</div><div class="l">NI 43-101 · PERC · CIM standards</div></div>
+  </div>
+</section>
+
+<!-- SERVICES — Design / Build / Sustain -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="hd">
+      <div class="sec-label">◢ Service offering</div>
+      <h2 class="sec-title">End-to-end engineering <em>across the asset lifecycle.</em></h2>
+      <p class="sec-intro">Westech provides clients and partners with comprehensive, end-to-end engineering and project management services — advanced exploration, feasibility, design, construction, commissioning, and long-term operational optimisation.</p>
+    </div>
+
+    <div class="trio">
+      <div class="card">
+        <div class="n">§ 01 · Early project</div>
+        <h3>Design &amp; Feasibility</h3>
+        <p>Research, consultancy, feasibility to JORC and NI 43-101 standard. Fatal-flaw analysis, flow-sheet selection, detailed design and modelling. Government relations and due-diligence reviews.</p>
+        <ul>
+          <li>Project identification &amp; commodity insights</li>
+          <li>Exploration &amp; resource definition</li>
+          <li>JORC / NI 43-101 feasibility studies</li>
+          <li>Process plant &amp; flow-sheet design</li>
+          <li>Mine design · surface &amp; underground</li>
+          <li>Technical due diligence &amp; peer review</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="n">§ 02 · Project delivery</div>
+        <h3>Build &amp; Commission</h3>
+        <p>EPC and EPCM delivery — procurement, construction management, commissioning. Modular process plant, shaft sinking, and site infrastructure — including high-risk, remote and extreme environments.</p>
+        <ul>
+          <li>EPC &amp; EPCM delivery</li>
+          <li>Procurement &amp; expediting</li>
+          <li>Construction management</li>
+          <li>Commissioning &amp; ramp-up</li>
+          <li>Shaft sinking &amp; decline development</li>
+          <li>Civil, structural &amp; mechanical engineering</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="n">§ 03 · Operations</div>
+        <h3>Sustain &amp; Optimise</h3>
+        <p>Engineering continues after commissioning. Operations review, maintenance strategy, ERP systems, debottlenecking, and brownfields expansion — for the life of the asset.</p>
+        <ul>
+          <li>Operations &amp; maintenance review</li>
+          <li>Plant optimisation &amp; debottlenecking</li>
+          <li>Brownfields expansion</li>
+          <li>ERP &amp; operational systems (Proto)</li>
+          <li>Environmental impact &amp; rehabilitation</li>
+          <li>Life-of-mine engineering</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="caps" id="capabilities">
+  <div class="container">
+    <div class="wrap">
+      <div class="hd">
+        <div class="sec-label">◢ Key competencies</div>
+        <h2 class="sec-title" style="font-size: 40px;">Technical expertise <em>across twelve disciplines.</em></h2>
+        <p>Our wide range of expertise across the sector results in robust mine plans, grade control and reconciliation. We specialise in the design, development and optimisation of mining operations globally.</p>
+      </div>
+      <div class="grid">
+        <div class="item"><div class="code">01</div><div><h5>Resource &amp; geology</h5><p>Ore body definition, drilling and modelling. Resource estimation to JORC and NI 43-101 standards. Structural geology, applied geophysics and due-diligence reviews.</p></div></div>
+        <div class="item"><div class="code">02</div><div><h5>Mine design &amp; planning</h5><p>Open-cut and underground. Risk assessment, fleet specification, maintenance systems. Scheduling, grade control and reconciliation.</p></div></div>
+        <div class="item"><div class="code">03</div><div><h5>Process &amp; metallurgy</h5><p>CIL, BIOX, heap leach, SX/EW, flotation, roasting. Hydro- and pyro-metallurgy. Resin technology and concentrate handling.</p></div></div>
+        <div class="item"><div class="code">04</div><div><h5>Shaft &amp; underground</h5><p>Sinking and refurbishing twin, vertical, sub-vertical, timbered and raise-board shafts. Hoist specification, redesign and commissioning.</p></div></div>
+        <div class="item"><div class="code">05</div><div><h5>Ventilation &amp; refrigeration</h5><p>Major extraction fans, ventilation shafts, ice plants — including the world's largest ice plant cooling operations 3.5km below surface. Systems for 65 °C epithermal ore bodies.</p></div></div>
+        <div class="item"><div class="code">06</div><div><h5>Water &amp; environment</h5><p>60 ML/day handling systems. HDS, wetland, delta stacks and special-purpose thickeners. Water cold-and-warm management, ingress control, clean-and-dirty systems.</p></div></div>
+        <div class="item"><div class="code">07</div><div><h5>Civil, structural &amp; mechanical</h5><p>Logistical and high-risk locations — desert, jungle, seismic and cyclone zones. Earthquake, foundations, industrial retrofits.</p></div></div>
+        <div class="item"><div class="code">08</div><div><h5>Electrical &amp; instrumentation</h5><p>Innovative 22 kV reticulation systems. Grid, off-grid and hybrid power generation. Mine hoist control, instrumentation and automation.</p></div></div>
+        <div class="item"><div class="code">09</div><div><h5>Infrastructure &amp; utilities</h5><p>Tailings dams, haul roads, camps, logistics and supply chain. Power, water and communications. Full utility design and construction.</p></div></div>
+        <div class="item"><div class="code">10</div><div><h5>Safety &amp; hazardous materials</h5><p>Gas, fire and movement monitoring. Cyanide, arsenic, acid and asbestos removal &amp; storage. Fire prevention in deep workings.</p></div></div>
+        <div class="item"><div class="code">11</div><div><h5>Environmental &amp; ESG</h5><p>EIA and permitting. Progressive rehabilitation, closure cost modelling. Stakeholder and community engagement, social-licence agreements.</p></div></div>
+        <div class="item"><div class="code">12</div><div><h5>Operational &amp; commercial</h5><p>ERP system design, finance &amp; maintenance implementation (Proto). IFRS and mining-tax compliance. Supply chain in remote multi-cultural environments.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="hd">
+      <div>
+        <div class="sec-label">◢ Project experience</div>
+        <h2 class="sec-title">Plants that <em>still run.</em></h2>
+      </div>
+      <div class="meta">Selected projects · four continents · 40+ years</div>
+    </div>
+
+    <!-- Feature: Witwatersrand deep-level -->
+    <div class="feature">
+      <div class="img">
+        <div class="tag">◢ Shaft · Witwatersrand Basin · 3,500m</div>
+        <svg viewBox="0 0 500 480" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(231,185,47,0.1)" stroke-width="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="500" height="480" fill="url(#grid)"/>
+          <g stroke="rgba(248,234,198,0.55)" fill="none" stroke-width="1">
+            <!-- Surface -->
+            <line x1="0" y1="60" x2="500" y2="60" stroke-width="1.5"/>
+            <text x="14" y="50" fill="rgba(231,185,47,0.95)" font-family="JetBrains Mono" font-size="10">SURFACE · 0m</text>
+            <!-- Headframe -->
+            <path d="M 100 60 L 130 14 L 220 14 L 250 60" />
+            <rect x="125" y="14" width="100" height="14" />
+            <circle cx="175" cy="28" r="6"/>
+            <!-- Twin shafts -->
+            <line x1="145" y1="60" x2="145" y2="450"/>
+            <line x1="205" y1="60" x2="205" y2="450"/>
+            <!-- Levels -->
+            <line x1="205" y1="120" x2="400" y2="120" stroke-dasharray="1 4"/>
+            <text x="410" y="124" fill="rgba(231,185,47,0.85)" font-family="JetBrains Mono" font-size="9">LVL 20 · 1000m</text>
+            <line x1="205" y1="220" x2="400" y2="220" stroke-dasharray="1 4"/>
+            <text x="410" y="224" fill="rgba(231,185,47,0.85)" font-family="JetBrains Mono" font-size="9">LVL 50 · 2000m</text>
+            <line x1="205" y1="340" x2="400" y2="340" stroke-dasharray="1 4"/>
+            <text x="410" y="344" fill="rgba(231,185,47,0.95)" font-family="JetBrains Mono" font-size="10" font-weight="500">LVL 84 · 3500m</text>
+            <line x1="205" y1="420" x2="400" y2="420" stroke-dasharray="1 4"/>
+            <text x="410" y="424" fill="rgba(231,185,47,0.65)" font-family="JetBrains Mono" font-size="9">ORE BODY</text>
+            <!-- Refrig plants at depth -->
+            <circle cx="260" cy="335" r="10" stroke="rgba(231,185,47,0.8)"/>
+            <circle cx="285" cy="335" r="10" stroke="rgba(231,185,47,0.8)"/>
+            <circle cx="310" cy="335" r="10" stroke="rgba(231,185,47,0.8)"/>
+            <text x="255" y="310" fill="rgba(231,185,47,0.85)" font-family="JetBrains Mono" font-size="9">REFRIG × 8</text>
+            <!-- Depth scale ruler -->
+            <line x1="60" y1="60" x2="60" y2="450" stroke-dasharray="1 4" stroke="rgba(248,234,198,0.3)"/>
+            <text x="20" y="145" fill="rgba(248,234,198,0.45)" font-family="JetBrains Mono" font-size="9">1km</text>
+            <text x="20" y="245" fill="rgba(248,234,198,0.45)" font-family="JetBrains Mono" font-size="9">2km</text>
+            <text x="20" y="365" fill="rgba(248,234,198,0.45)" font-family="JetBrains Mono" font-size="9">3km</text>
+          </g>
+        </svg>
+      </div>
+      <div class="txt">
+        <div class="eyebrow">◢ Witwatersrand Basin · South Africa · Au</div>
+        <h3>Deep-level mining<br/>infrastructure.</h3>
+        <p>Twin shafts sunk to access ore bodies 3,000m below surface, with 500,000 tpm hoisting capacity. Operated on Level 84 at 3,500m — the deepest mining operation globally at the time.</p>
+        <p>Scope: eight large-scale refrigeration plants; a 10,000-tpd ice plant for underground cooling; 6 MW AG mill upgrades; paste-fill for underground stability; hydraulic reclamation of Johannesburg tailings at 750 ktpm; housing and services for 32,000 migrant workers.</p>
+        <div class="kpis">
+          <div class="k"><div class="v">3,500m</div><div class="l">Depth</div></div>
+          <div class="k"><div class="v">500 ktpm</div><div class="l">Hoisting</div></div>
+          <div class="k"><div class="v">200 MW</div><div class="l">Power</div></div>
+          <div class="k"><div class="v">8×</div><div class="l">Refrig</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature: Browns Oxide -->
+    <div class="feature">
+      <div class="img" style="background: #1C1918;">
+        <div class="tag">◢ SX/EW · Cu · Co · Pb · Ni</div>
+        <svg viewBox="0 0 500 480" preserveAspectRatio="xMidYMid slice">
+          <rect width="500" height="480" fill="url(#grid)"/>
+          <g stroke="rgba(248,234,198,0.55)" fill="none" stroke-width="1">
+            <rect x="30" y="40" width="100" height="60"/>
+            <text x="40" y="56" fill="rgba(231,185,47,0.95)" font-family="JetBrains Mono" font-size="9">ROM · 11.2Mt</text>
+            <rect x="30" y="160" width="100" height="60"/>
+            <text x="40" y="176" fill="rgba(231,185,47,0.95)" font-family="JetBrains Mono" font-size="9">CRUSH</text>
+            <rect x="30" y="280" width="100" height="60"/>
+            <text x="40" y="296" fill="rgba(231,185,47,0.95)" font-family="JetBrains Mono" font-size="9">MILL</text>
+            <rect x="180" y="100" width="140" height="280"/>
+            <text x="188" y="118" fill="rgba(231,185,47,0.95)" font-family="JetBrains Mono" font-size="9">LEACH PLANT</text>
+            <circle cx="220" cy="180" r="18"/><circle cx="280" cy="180" r="18"/>
+            <circle cx="220" cy="240" r="18"/><circle cx="280" cy="240" r="18"/>
+            <circle cx="220" cy="300" r="18"/><circle cx="280" cy="300" r="18"/>
+            <rect x="380" y="100" width="90" height="120"/>
+            <text x="388" y="118" fill="rgba(231,185,47,0.95)" font-family="JetBrains Mono" font-size="9">SX</text>
+            <rect x="380" y="260" width="90" height="120"/>
+            <text x="388" y="278" fill="rgba(231,185,47,0.95)" font-family="JetBrains Mono" font-size="9">EW · Cu · Co</text>
+            <line x1="80" y1="100" x2="80" y2="160" stroke-dasharray="2 3"/>
+            <line x1="80" y1="220" x2="80" y2="280" stroke-dasharray="2 3"/>
+            <line x1="130" y1="310" x2="180" y2="240" stroke-dasharray="2 3"/>
+            <line x1="320" y1="240" x2="380" y2="160" stroke-dasharray="2 3"/>
+            <line x1="425" y1="220" x2="425" y2="260" stroke-dasharray="2 3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="txt">
+        <div class="eyebrow">◢ Browns Oxide · Victoria, Australia · Cu·Co·Pb·Ni</div>
+        <h3>11.2 Mt multi-metal<br/>SX/EW operation.</h3>
+        <p>End-to-end project development for an 11.2 million-tonne copper, cobalt, lead and nickel oxide operation. Front-end crushing plant designed and constructed for high-capacity ore processing, followed by a state-of-the-art leach circuit optimising metal recovery.</p>
+        <p>Solvent Extraction and Electrowinning (SX/EW) facility built and commissioned to produce high-purity copper and cobalt. Scope covered design, construction and commissioning of critical infrastructure in a complex multi-metal operation.</p>
+        <div class="kpis">
+          <div class="k"><div class="v">11.2 Mt</div><div class="l">Throughput</div></div>
+          <div class="k"><div class="v">SX/EW</div><div class="l">Refining</div></div>
+          <div class="k"><div class="v">4×</div><div class="l">Metals</div></div>
+          <div class="k"><div class="v">EPC</div><div class="l">Delivery</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGISTER -->
+    <h3 style="font-family: var(--font-body); font-size: 28px; font-weight: 700; text-transform: uppercase; margin: 0 0 6px; color: var(--wt-charcoal); letter-spacing: -0.005em;">Selected project register</h3>
+    <p style="margin: 0 0 30px; font-size: 14px; color: var(--wt-stone);">Feasibility · design · EPC · operations · across four continents</p>
+
+    <div class="regtable">
+      <div class="regrow">
+        <div class="idx">§ 01</div>
+        <div class="name">Tuvatu Gold<span class="sub">Fiji Islands</span></div>
+        <div class="loc">Fiji · Caldera-hosted vein</div>
+        <div class="scope">Drilling programme delineating 1.1 million ounces. Decline development and mine preparation. High-grade process plant design, tailings dam design, and power generation design through feasibility.</div>
+        <div class="metal">Au</div>
+      </div>
+      <div class="regrow">
+        <div class="idx">§ 02</div>
+        <div class="name">Browns Oxide Mine<span class="sub">Victoria, Australia</span></div>
+        <div class="loc">Australia · Multi-metal</div>
+        <div class="scope">11.2 Mt Cu·Co·Pb·Ni operation. Front-end crushing plant, leach circuit, and SX/EW facility for high-purity copper and cobalt. End-to-end design, construction and commissioning.</div>
+        <div class="metal">Cu · Co · Pb · Ni</div>
+      </div>
+      <div class="regrow">
+        <div class="idx">§ 03</div>
+        <div class="name">Rasp Mine<span class="sub">Broken Hill, Australia</span></div>
+        <div class="loc">NSW · Lead-zinc</div>
+        <div class="scope">Exploration programme to define ore reserves and assess additional extraction viability. Processing route evaluation and underground investigations for safety and long-term mine planning.</div>
+        <div class="metal">Pb · Zn</div>
+      </div>
+      <div class="regrow">
+        <div class="idx">§ 04</div>
+        <div class="name">Sulphur Springs<span class="sub">Western Australia</span></div>
+        <div class="loc">WA · Cu-Zn VMS</div>
+        <div class="scope">Detailed underground and surface mine designs. Extensive drilling campaign for resource refinement. 1.5 Mtpa copper-zinc process plant and site infrastructure. Feasibility rework from UG to surface.</div>
+        <div class="metal">Cu · Zn</div>
+      </div>
+      <div class="regrow">
+        <div class="idx">§ 05</div>
+        <div class="name">Sorby Hills<span class="sub">Western Australia</span></div>
+        <div class="loc">WA · Pb-Ag-Zn</div>
+        <div class="scope">Detailed mine design balancing extraction with sustainability. Landowner and social-impact agreements. Preliminary process plant design maximising lead and silver recovery. Water management systems.</div>
+        <div class="metal">Pb · Ag · Zn</div>
+      </div>
+      <div class="regrow">
+        <div class="idx">§ 06</div>
+        <div class="name">Harmony Gold Expansion<span class="sub">Free State, South Africa</span></div>
+        <div class="loc">South Africa · Deep-level Au</div>
+        <div class="scope">Development and commissioning of two new shafts including Harmony 4 at 1 Mtpm. New 450 ktpm CIL plant, uranium processing plant, sulphuric acid plant upgrades, and housing for 32,000 migrant workers.</div>
+        <div class="metal">Au · U</div>
+      </div>
+      <div class="regrow">
+        <div class="idx">§ 07</div>
+        <div class="name">Black Dragon Gold<span class="sub">Spain</span></div>
+        <div class="loc">Spain · Open-pit Au</div>
+        <div class="scope">Management turnaround: resolved government legal disputes; reassessed engineering and operational fundamentals; financial turnaround raising CA$8m and dual-listing in Australia. NPV enhanced to $1 billion.</div>
+        <div class="metal">Au</div>
+      </div>
+      <div class="regrow">
+        <div class="idx">§ 08</div>
+        <div class="name">Sino Gold Projects<span class="sub">China</span></div>
+        <div class="loc">China · Au / Ni</div>
+        <div class="scope">Feasibility study for an underground nickel mine — technical, economic and environmental viability. Operational review and process plant assessment including solutions to Chinese roaster shortcomings.</div>
+        <div class="metal">Au · Ni</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="leaders" id="leaders">
+  <div class="container">
+    <div class="hd">
+      <div>
+        <div class="sec-label">◢ Our people</div>
+        <h2 class="sec-title">Engineers who have <em>built the plants they design.</em></h2>
+      </div>
+      <p>The Westech bench combines Wesson Group principals — four decades of ownership and operating experience — with chartered and Competent Person-qualified specialists across metallurgy, mining, geology and chemical engineering. Many have held senior roles at Tetra Tech, Wardrop, Glencore, Rand Mines and Fluor.</p>
+    </div>
+
+    <div class="tier">
+      <div class="tier-hd">
+        <div class="sn">◢ 01 · Principals</div>
+        <h4>Group Principals</h4>
+      </div>
+      <div class="boardgrid">
+        <div class="p">
+          <div class="role">Founder · Principal</div>
+          <h5>Brian Wesson</h5>
+          <div class="cred">40+ yrs · FAusIMM · FAICD · Cert. Eng. (ZA) · MBA · B.Eng.</div>
+          <p>Engineer qualified in South Africa, MBA Australia, Economics UNISA. Seventeen years at Rand Gold (now Rand Mines) building major mines including Harmony Gold. Founded the Wesson Group in Sydney to apply the Group's ownership and operating experience to natural resource companies. Commands both corporate and technical aspects — underground to boardroom.</p>
+        </div>
+        <div class="p">
+          <div class="role">Principal · People &amp; Partnerships</div>
+          <h5>Amelia Wesson</h5>
+          <div class="cred">25+ yrs · AICD · Director (listed CA)</div>
+          <p>Public-company director and executive. Principal of Lionsbridge and Westech International; former VP and board member of listed Canadian companies, focused on turnaround of stressed or undervalued projects. Negotiates agreements with governments, unions and landowners.</p>
+        </div>
+        <div class="p">
+          <div class="role">Executive Director</div>
+          <h5>Clyde Wesson</h5>
+          <div class="cred">BCom · LLB (Macquarie) · LLM (Melbourne) · NSW Supreme Court</div>
+          <p>Member of the Supreme Court of NSW. Significant experience in the management of corporate entities both listed and unlisted. Oversees governance, corporate structuring and commercial execution across the Group's operating entities.</p>
+        </div>
+        <div class="p">
+          <div class="role">Director · Business Development</div>
+          <h5>Nicole Wesson</h5>
+          <div class="cred">BCom (Hons) · M. Int'l Relations (Melbourne) · AICD · AusIMM</div>
+          <p>Diverse background across natural resources and energy in Europe and Asia Pacific. Leads ESG integration and full-lifecycle oversight — policy development, organisational design, stakeholder engagement, governance and business development across the Group.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-hd">
+        <div class="sn">◢ 02 · Corporate</div>
+        <h4>Finance, Procurement &amp; ESG</h4>
+      </div>
+      <div class="techteam">
+        <div class="p">
+          <div class="role">Chief Financial Officer</div>
+          <h5>Hanna Rannikko</h5>
+          <div class="cred">13+ yrs mining · CFO listed co. · IFRS · Mining tax</div>
+          <p>Specialist in ERP systems and real-time accounting. Set up finance departments for large-scale projects including a €450M start-up mine. Clean audit record year-on-year across IFRS and mining-tax regimes.</p>
+        </div>
+        <div class="p">
+          <div class="role">Head of Procurement &amp; Logistics</div>
+          <h5>Raymond Bluont</h5>
+          <div class="cred">25+ yrs supply chain · Multi-continent</div>
+          <p>Established procurement and supply-chain functions at four international mining operations. ERP application design for auditable business processes. Strong in challenging logistics and multi-cultural environments.</p>
+        </div>
+        <div class="p">
+          <div class="role">Environmental / ESG Supervisor</div>
+          <h5>Dr Tim Wrigley</h5>
+          <div class="cred">BSc · MSc · PhD Env. Sci · FAusIMM</div>
+          <p>Permitting, due diligence and environmental management. Prior work with Fluor, Fortescue and SKM. Ensures highest environmental standards across the portfolio.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-hd">
+        <div class="sn">◢ 03 · Senior technical</div>
+        <h4>Mining, Metallurgy &amp; Geology</h4>
+      </div>
+      <div class="techteam">
+        <div class="p">
+          <div class="role">Chief Metallurgist</div>
+          <h5>Rod Elvish</h5>
+          <div class="cred">40+ yrs · HonFAusIMM · Past Pres. AusIMM · MCIM · RPEQ</div>
+          <p>Chair of the Mineral Processing Commission of the International Mineral Processing Council. Key metallurgist for operations and training; has managed and optimised difficult metallurgical processes worldwide.</p>
+        </div>
+        <div class="p">
+          <div class="role">Chief Mining Engineer</div>
+          <h5>Alan Turner</h5>
+          <div class="cred">MSc Min.Eng. (Dist.) · Chartered Eng. · MIMMM · BSc Appl.Geol.</div>
+          <p>Nineteen years across Europe, Asia, Africa and the former Soviet Union. Specialist in mine optimisation, design and planning for open-pit and underground. Senior technical and leadership roles on large-scale projects.</p>
+        </div>
+        <div class="p">
+          <div class="role">Senior Mining Manager</div>
+          <h5>Peter Gilligan</h5>
+          <div class="cred">30+ yrs · Royal School of Mines (Hons) · MBA</div>
+          <p>Operational and managerial experience across open-pit and underground in metalliferous and coal mines. 20+ years mine planning. Particular expertise in resource development, construction and change management.</p>
+        </div>
+        <div class="p">
+          <div class="role">Chief Resource Geologist</div>
+          <h5>Jörg Pohl</h5>
+          <div class="cred">EurGeol (EFG) · Competent Person · 20+ yrs</div>
+          <p>Resource estimation and modelling, exploration geology and applied downhole geophysics. Competent Person under PERC, AusIMM and CIM. Commodities from uranium, tungsten, gold to oil and gas globally.</p>
+        </div>
+        <div class="p">
+          <div class="role">Chief Exploration Geologist</div>
+          <h5>Riccardo Aquè</h5>
+          <div class="cred">PhD Struct. Geol. · Chartered Geol. (IT) · 15+ yrs</div>
+          <p>Structural geology and geomodelling. Fifteen years in mining across the Americas and Europe — exploration through feasibility and production. Recently head of geology at the Laiva gold mine.</p>
+        </div>
+        <div class="p">
+          <div class="role">Senior Chemical Engineer</div>
+          <h5>Andrew Carter</h5>
+          <div class="cred">Chartered Eng. · 44+ yrs · Tetra Tech / Wardrop / Glencore</div>
+          <p>Internationally recognised metallurgist across precious and base metals. Hydrometallurgy, pyrometallurgy and bio-oxidation. Qualified / Peer reviewer on studies from PEA through feasibility and operation.</p>
+        </div>
+        <div class="p">
+          <div class="role">Technical Services Manager</div>
+          <h5>Alind Nand</h5>
+          <div class="cred">BSc (Hons) Geology · 20+ yrs UG ops</div>
+          <p>Mining geologist with strong background in underground operations and exploration. Worked across Fiji, South Korea, Australia and Finland on precious metals, lead, zinc and tungsten. Leads multidisciplinary teams.</p>
+        </div>
+        <div class="p">
+          <div class="role">Senior Exploration Geologist</div>
+          <h5>Tom Rowe</h5>
+          <div class="cred">BSc Geol. (Hull) · MSc Mining Geol. (Camborne)</div>
+          <p>Epithermal and orogenic gold, gold-copper porphyry specialist. Brown- and greenfields project evaluation across North, Central, South America and Europe. Surface and underground mapping and logging.</p>
+        </div>
+        <div class="p">
+          <div class="role">Geotechnical Engineer</div>
+          <h5>Mike Turner</h5>
+          <div class="cred">20+ yrs geotechnical</div>
+          <p>Ground support for large-scale mining, slope stability, underground excavation design and ground monitoring. Diverse geological conditions worldwide; pragmatic approach to complex geotechnical challenges.</p>
+        </div>
+        <div class="p">
+          <div class="role">Chemical Engineer</div>
+          <h5>Matthew Whellan</h5>
+          <div class="cred">BSc Chem.Eng. (Melbourne) · 10+ yrs</div>
+          <p>Process optimisation, water treatment and waste management for mining operations. Designs and refines chemical processes to meet mining environments while maintaining compliance.</p>
+        </div>
+        <div class="p">
+          <div class="role">Project Geologist</div>
+          <h5>Giorgia Carano</h5>
+          <div class="cred">MSc Struct. Geol. (Turin)</div>
+          <p>Structural geology, petrographic and micro-structural analysis. Applies combined geological mapping, deformed-rock analysis and quartz-microstructure interpretation to constrain mineralisation distribution.</p>
+        </div>
+        <div class="p">
+          <div class="role">Structural Engineer</div>
+          <h5>Angelo D'Ambrosio</h5>
+          <div class="cred">Structural Eng.</div>
+          <p>Design, analysis and oversight of safe and efficient structures. Materials science, structural dynamics and load analysis across residential, commercial and industrial projects — including mining retrofit work.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GROUP -->
+<section class="group-section" id="group">
+  <div class="container">
+    <div class="hd">
+      <div class="sec-label">◢ The Wesson Group</div>
+      <h2 class="sec-title">Three roles. <em>One group.</em></h2>
+      <p class="sec-intro">Sponsor, operator and engineer — under a single family-owned group. Westech is the engineering arm; Lionsbridge runs the operations; Lionsbridge Investments sponsors the capital.</p>
+    </div>
+    <div class="triangle">
+      <div class="co">
+        <div class="role">◢ Sponsor &amp; Capital</div>
+        <h5><a href="lionsbridge-investments-site.html">Lionsbridge Investments</a></h5>
+        <div class="loc">London · Investment arm</div>
+        <p>Sponsors and develops strategic projects in partnership with governments and global investors. Underwrites early works, structures the JV, and aligns capital.</p>
+      </div>
+      <div class="co">
+        <div class="role">◢ Operator &amp; Management</div>
+        <h5><a href="lionsbridge-site.html">Lionsbridge</a></h5>
+        <div class="loc">Sydney · Operating company</div>
+        <p>Holds the executive mandate, the board seats, and sovereign relationships. Runs the asset day-to-day — from listing and reporting through to steady-state production.</p>
+      </div>
+      <div class="co self">
+        <div class="marker">◢ You are here</div>
+        <div class="role">Engineering &amp; Build</div>
+        <h5>Westech International</h5>
+        <div class="loc">Sydney · EPC / EPCM</div>
+        <p>Designs, procures, constructs and commissions plants, mines and infrastructure. Remains on afterwards for maintenance, optimisation and expansion engineering.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="sec-label">◢ Technical brief</div>
+      <h2>Bring us<br/>a <em>flow sheet.</em></h2>
+      <p>Whether you are a <a href="lionsbridge-site.html">Lionsbridge</a>-operated project, a sponsor coming through <a href="lionsbridge-investments-site.html">Investments</a>, or an outside mandate — we read the technical documents before we take meetings. Send the flow sheet, test-work and site constraints; we come back with a scope.</p>
+      <div class="actions">
+        <a href="mailto:info@westech.com.au" class="primary">info@westech.com.au →</a>
+        <a href="#projects" class="secondary">View projects</a>
+      </div>
+    </div>
+    <div class="info">
+      <h5>◢ Contact</h5>
+      <div class="row"><span class="k">Office</span><span>Level 17, Chifley Tower, 2 Chifley Square, Sydney NSW 2000</span></div>
+      <div class="row"><span class="k">General</span><span>info@westech.com.au</span></div>
+      <div class="row"><span class="k">Phone</span><span>+61 2 9238 4295</span></div>
+      <div class="row"><span class="k">Website</span><span>westech.com.au</span></div>
+      <div class="row"><span class="k">Hours</span><span>Mon–Fri · 08:00–18:00 AEST</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RED BAND -->
+<div class="red-band">
+  <span class="logo-mark on-red">
+    <svg width="28" height="24" aria-label="Westech"><use href="#westech-mark"/></svg>
+    <span class="word">Westech · A Wesson Group Co.</span>
+  </span>
+  <span class="url">WWW.WESTECH.COM.AU</span>
+</div>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="grid">
+    <div class="brand">
+      <span class="logo-mark on-red" style="color:#fff;">
+        <svg width="32" height="28" aria-label="Westech"><use href="#westech-mark"/></svg>
+        <span class="word" style="color:#fff;">Westech</span>
+      </span>
+      <div class="tag">A Wesson Group Company</div>
+      <p>Global resource engineering — cutting-edge technical solutions across the full value cycle. Design, build, sustain.</p>
+    </div>
+    <div class="col">
+      <h6>Firm</h6>
+      <a href="#about">About us</a>
+      <a href="#services">Services</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#projects">Projects</a>
+      <a href="#leaders">Team</a>
+    </div>
+    <div class="col">
+      <h6>Wesson Group</h6>
+      <a href="lionsbridge-investments-site.html">Lionsbridge Investments ↗</a>
+      <a href="lionsbridge-site.html">Lionsbridge ↗</a>
+      <a href="#group">Group structure</a>
+    </div>
+    <div class="col">
+      <h6>Office</h6>
+      <a href="#contact">Level 17, Chifley Tower</a>
+      <a href="#contact">2 Chifley Square</a>
+      <a href="#contact">Sydney NSW 2000</a>
+    </div>
+    <div class="col">
+      <h6>Contact</h6>
+      <a href="mailto:info@westech.com.au">info@westech.com.au</a>
+      <a href="tel:+61292384295">+61 2 9238 4295</a>
+      <a href="https://www.westech.com.au">westech.com.au</a>
+    </div>
+  </div>
+  <div class="rule">
+    <span>© MMXXVI · Westech International · A Wesson Group Company</span>
+    <span class="g">Sydney · Four Continents</span>
+    <span>www.westech.com.au</span>
+  </div>
+</footer>
+
+</body>
+</html>

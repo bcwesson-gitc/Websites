@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lionsbridge Investments — Report Cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#1F2347; --navy-deep:#14172E; --navy-ink:#0E1125; --gold:#C9A35A; --gold-bright:#D9B574; --gold-deep:#A8853F;
+  --paper:#FAF7F0; --cream:#F5F1E8; --graphite:#3A3A42; --stone:#8A8578;
+  --line:rgba(201,163,90,0.3);
+  --font-display:"Cormorant Garamond", Georgia, serif;
+  --font-body:"Inter", sans-serif;
+  --font-mono:"JetBrains Mono", monospace;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; }
+body { background:#e6e3dd; font-family:var(--font-body); padding:30px 20px; -webkit-font-smoothing:antialiased; }
+.page { width:210mm; min-height:297mm; margin:0 auto; background:var(--navy); color:#fff; position:relative; box-shadow:0 18px 50px -20px rgba(0,0,0,.35); overflow:hidden; display:flex; flex-direction:column; }
+@media print { body{background:#fff;padding:0;} .page{box-shadow:none;} }
+
+/* Decorative */
+.page::before { content:""; position:absolute; inset:0; background: radial-gradient(circle at 70% 30%, rgba(201,163,90,0.18), transparent 55%); pointer-events:none; }
+.page::after { content:"§"; position:absolute; right:-30px; bottom:-80px; font-family:var(--font-display); font-style:italic; font-size:560px; color:rgba(201,163,90,0.06); line-height:1; pointer-events:none; }
+
+.inner { position:relative; z-index:2; display:flex; flex-direction:column; flex:1; padding: 18mm 20mm; }
+
+.top { display:flex; justify-content:space-between; align-items:flex-start; }
+.top .mark { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 36px; color: #fff; line-height: 1; letter-spacing: -0.01em; }
+.top .mark .arm { display: block; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-top: 8px; font-style: normal; }
+.top .class { text-align: right; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); padding: 8px 12px; }
+
+.middle { margin-top: auto; }
+.middle .eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; display: flex; gap: 14px; align-items: center; }
+.middle .eyebrow::before { content: ""; width: 44px; height: 1px; background: var(--gold); }
+.middle .kind { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-bright); margin-bottom: 12px; }
+.middle h1 { font-family: var(--font-display); font-weight: 400; font-size: 76px; color: #fff; margin: 0 0 14px; line-height: 1; letter-spacing: -0.02em; }
+.middle h1 em { font-style: italic; color: var(--gold); }
+.middle .subtitle { font-family: var(--font-display); font-style: italic; font-size: 22px; color: rgba(255,255,255,0.78); max-width: 140mm; line-height: 1.3; margin: 0; }
+
+.pr { margin-top: 20mm; border-top: 1px solid var(--line); padding-top: 16mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.pr .f .k { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.pr .f .v { font-family: var(--font-display); font-weight: 500; font-size: 22px; color: #fff; line-height: 1.1; letter-spacing: -0.005em; }
+.pr .f .v em { font-style: italic; color: var(--gold); font-size: 14px; font-weight: 400; margin-left: 4px; }
+
+.rev { margin-top: 10mm; border-top: 1px solid var(--line); padding-top: 8mm; }
+.rev .hd { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+.rev table { width: 100%; border-collapse: collapse; }
+.rev th { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); font-weight: 500; text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid rgba(255,255,255,0.15); }
+.rev td { font-size: 9pt; color: rgba(255,255,255,0.85); padding: 8px 10px 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-family: var(--font-mono); letter-spacing: 0.04em; }
+
+.bottom { margin-top: 10mm; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 8mm; border-top: 1px solid var(--line); }
+.bottom .left { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.5); line-height: 1.8; }
+.bottom .left .g { color: var(--gold); }
+.bottom .right .seal { width: 68px; height: 68px; border-radius: 50%; border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-style: italic; font-size: 40px; color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="inner">
+    <div class="top">
+      <div class="mark">Lionsbridge<span class="arm">Investments · The Capital Arm</span></div>
+      <div class="class">§ Confidential · Data-room</div>
+    </div>
+
+    <div class="middle">
+      <div class="eyebrow">Vol. III · Fol. [000] · MMXXVI</div>
+      <div class="kind">§ Investment Committee memorandum</div>
+      <h1>[Project]<br/><em>[Qualifier].</em></h1>
+      <p class="subtitle">[Descriptor — one sentence setting out the document's subject and the decision it supports. Italic Cormorant for the sovereign-ledger register.]</p>
+    </div>
+
+    <div class="pr">
+      <div class="f"><div class="k">§ Project</div><div class="v">[Asset name]</div></div>
+      <div class="f"><div class="k">§ Jurisdiction</div><div class="v">[Country]</div></div>
+      <div class="f"><div class="k">§ Commodity</div><div class="v">Au <em>· gold doré</em></div></div>
+      <div class="f"><div class="k">§ Stage</div><div class="v">[Stage]</div></div>
+      <div class="f"><div class="k">§ Sponsor</div><div class="v">Lionsbridge <em>Investments</em></div></div>
+      <div class="f"><div class="k">§ Operator</div><div class="v">Lionsbridge</div></div>
+      <div class="f"><div class="k">§ Engineer</div><div class="v">Westech</div></div>
+      <div class="f"><div class="k">§ Ticket</div><div class="v">US$[—]<em>M</em></div></div>
+    </div>
+
+    <div class="rev">
+      <div class="hd">§ Document control</div>
+      <table>
+        <thead><tr><th style="width:10%">Rev.</th><th style="width:18%">Date</th><th style="width:24%">Author</th><th style="width:24%">Reviewer</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>[DD · MM · YYYY]</td><td>[Initials]</td><td>[Initials]</td><td>Draft</td></tr>
+          <tr><td>1</td><td>[DD · MM · YYYY]</td><td>[Initials]</td><td>[Initials]</td><td>IC review</td></tr>
+          <tr><td>2</td><td>[DD · MM · YYYY]</td><td>[Initials]</td><td>[Initials]</td><td>Issued</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bottom">
+      <div class="left">
+        Ref. LBI/IC/[YY]/[NNN]<br/>
+        <span class="g">Prepared for Investment Committee</span><br/>
+        Do not reproduce or distribute
+      </div>
+      <div class="right">
+        <div class="seal">§</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

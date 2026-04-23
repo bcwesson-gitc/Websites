@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Westech International — Memorandum</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --wt-red:#B23621; --wt-red-deep:#8F2514; --wt-red-bright:#C64733; --wt-red-deeper:#6F1C0F;
+  --wt-ink:#1C1918; --wt-charcoal:#2F2A27; --wt-body:#3A3330; --wt-stone:#6A6360;
+  --wt-panel:#EEEAE3; --wt-paper:#F6F2EC; --wt-line:#D9D3CA;
+  --wt-cream:#F8EAC6; --wt-gold:#E7B92F; --wt-orange:#C55736;
+  --font-display:"Cinzel", Georgia, serif;
+  --font-body:"Poppins", sans-serif;
+  --font-mono:"JetBrains Mono", monospace;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; }
+body { background:#dcd6cc; font-family:var(--font-body); color:var(--wt-body); padding:30px 20px; -webkit-font-smoothing:antialiased; }
+.page { width:210mm; min-height:297mm; margin:0 auto; background:var(--wt-paper); position:relative; box-shadow:0 18px 50px -20px rgba(0,0,0,.28); display:flex; flex-direction:column; overflow:hidden; }
+@media print { body{background:#fff;padding:0;} .page{box-shadow:none;} }
+
+/* Header — red bar with MEMORANDUM tab */
+.band { background: var(--wt-red); color: #fff; padding: 4mm 20mm; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; }
+.band .r { color: var(--wt-cream); }
+
+.head { padding: 12mm 20mm 8mm; display: grid; grid-template-columns: 1fr auto; align-items: flex-start; border-bottom: 2px solid var(--wt-red); }
+.head .mark .word { font-family: var(--font-display); font-weight: 600; font-size: 32px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--wt-charcoal); line-height: 1; }
+.head .mark .word em { color: var(--wt-red); font-style: normal; }
+.head .mark .intl { font-family: var(--font-display); font-weight: 500; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wt-red); margin-top: 8px; }
+.head .mark .sub { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wt-stone); margin-top: 6px; }
+.head .kind { text-align: right; }
+.head .kind .w { font-family: var(--font-display); font-weight: 600; font-size: 32px; text-transform: uppercase; color: var(--wt-charcoal); letter-spacing: 0.05em; line-height: 1; }
+.head .kind .sub { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wt-red); margin-top: 8px; }
+
+/* Project reference grid */
+.proj { background: var(--wt-panel); padding: 6mm 20mm; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; border-bottom: 1px solid var(--wt-line); }
+.proj .f .k { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wt-red); margin-bottom: 4px; }
+.proj .f .v { font-family: var(--font-display); font-weight: 500; font-size: 13px; color: var(--wt-charcoal); letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* Distribution */
+.dist { padding: 6mm 20mm; display: grid; grid-template-columns: 90px 1fr 90px 1fr; gap: 6px 20px; border-bottom: 1px solid var(--wt-line); }
+.dist .k { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wt-red); padding-top: 4px; }
+.dist .v { font-size: 9.5pt; color: var(--wt-body); padding-bottom: 6px; border-bottom: 1px dotted var(--wt-line); }
+
+.subject { padding: 8mm 20mm 0; }
+.subject .k { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wt-red); margin-bottom: 6px; }
+.subject h1 { font-family: var(--font-body); font-weight: 700; font-size: 22pt; color: var(--wt-charcoal); margin: 0; line-height: 1.15; letter-spacing: -0.005em; }
+
+.copy { padding: 8mm 20mm 6mm; flex: 1; }
+.copy h3 { font-family: var(--font-display); font-weight: 600; font-size: 12pt; color: var(--wt-red); margin: 14px 0 6px; letter-spacing: 0.08em; text-transform: uppercase; }
+.copy h3:first-child { margin-top: 0; }
+.copy p { margin: 0 0 11px; font-size: 10pt; line-height: 1.65; color: var(--wt-body); }
+.copy ol { padding-left: 18px; margin: 6px 0 12px; }
+.copy ol li { font-size: 10pt; line-height: 1.65; color: var(--wt-body); padding-left: 6px; }
+.copy table.specs { width: 100%; border-collapse: collapse; margin: 10px 0; }
+.copy table.specs th { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wt-red); font-weight: 500; text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--wt-red); }
+.copy table.specs td { font-size: 9.5pt; color: var(--wt-body); padding: 7px 10px 7px 0; border-bottom: 1px dotted var(--wt-line); }
+.copy table.specs td:first-child { font-family: var(--font-mono); font-size: 9pt; letter-spacing: 0.02em; color: var(--wt-charcoal); }
+
+.action { margin: 6mm 20mm 0; padding: 6mm 10mm; background: var(--wt-red); color: #fff; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; align-items: baseline; }
+.action .label { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wt-cream); }
+.action .line { font-size: 10pt; color: #fff; line-height: 1.5; }
+
+.foot { margin-top: auto; padding: 4mm 20mm 5mm; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wt-stone); border-top: 1px solid var(--wt-line); }
+.foot .g { color: var(--wt-red); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="band">
+    <span>§ Technical memorandum · Internal</span>
+    <span class="r">Rev. control · Document ID below</span>
+  </div>
+
+  <div class="head">
+    <div class="mark">
+      <div class="word">WES<em>TECH</em></div>
+      <div class="intl">International</div>
+      <div class="sub">§ Engineering &amp; Build · Sydney</div>
+    </div>
+    <div class="kind">
+      <div class="w">Memo</div>
+      <div class="sub">WT-[PRJ]-MEM-[YY]-[NNN]</div>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="f"><div class="k">Project</div><div class="v">[Code]</div></div>
+    <div class="f"><div class="k">Discipline</div><div class="v">[Disc.]</div></div>
+    <div class="f"><div class="k">Phase</div><div class="v">[FEED/EPC]</div></div>
+    <div class="f"><div class="k">Area</div><div class="v">[Area/Unit]</div></div>
+    <div class="f"><div class="k">Rev.</div><div class="v">0 · Draft</div></div>
+    <div class="f"><div class="k">Status</div><div class="v">IFR / IFC / IFI</div></div>
+  </div>
+
+  <div class="dist">
+    <div class="k">To</div><div class="v">[Recipient · Role]</div>
+    <div class="k">Date</div><div class="v">[DD · MM · YYYY]</div>
+    <div class="k">From</div><div class="v">[Author · CPEng / RPEQ]</div>
+    <div class="k">Checked</div><div class="v">[Reviewer · Date]</div>
+    <div class="k">CC</div><div class="v">[Distribution]</div>
+    <div class="k">Refs.</div><div class="v">[Drawings / Specs / Standards]</div>
+  </div>
+
+  <div class="subject">
+    <div class="k">§ Subject</div>
+    <h1>[Technical subject line — concise, specific, unambiguous.]</h1>
+  </div>
+
+  <div class="copy">
+    <h3>Purpose</h3>
+    <p>[One-paragraph statement of the purpose of this memo, the decision it supports, and the standards referenced.]</p>
+
+    <h3>Background</h3>
+    <p>[Relevant prior documents, drawings, calculations, and decisions. Reference by document number.]</p>
+
+    <h3>Technical position</h3>
+    <p>[Engineering analysis. Units, tolerances, load cases, code references explicit. No marketing voice.]</p>
+
+    <table class="specs">
+      <thead><tr><th style="width:40%">Parameter</th><th style="width:20%">Design</th><th style="width:20%">As-built / measured</th><th>Ref.</th></tr></thead>
+      <tbody>
+        <tr><td>[Parameter]</td><td>[Value + unit]</td><td>[Value + unit]</td><td>Dwg. [—]</td></tr>
+        <tr><td>[Parameter]</td><td>[Value + unit]</td><td>[Value + unit]</td><td>Spec. [—]</td></tr>
+        <tr><td>[Parameter]</td><td>[Value + unit]</td><td>[Value + unit]</td><td>AS [—]</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Recommendation</h3>
+    <ol>
+      <li>[Primary recommendation, actionable, owned by a named engineer.]</li>
+      <li>[Supporting action or further investigation required.]</li>
+      <li>[Escalation path — client, client's engineer, or certifying authority.]</li>
+    </ol>
+  </div>
+
+  <div class="action">
+    <div class="label">§ Action by</div><div class="line">[Role · Name]</div>
+    <div class="label">§ Due</div><div class="line">[DD · MM · YYYY]</div>
+    <div class="label">§ Authority</div><div class="line">[Project Engineer / Client / CPEng]</div>
+  </div>
+
+  <div class="foot">
+    <span>WT-[PRJ]-MEM-[YY]-[NNN] · Rev. 0</span>
+    <span class="g">Westech International · Engineering &amp; Build</span>
+    <span>Page 1 of 1</span>
+  </div>
+</div>
+</body>
+</html>

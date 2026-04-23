@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lionsbridge Investments — Memorandum</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#1F2347; --navy-ink:#0E1125; --gold:#C9A35A; --gold-deep:#A8853F;
+  --paper:#FAF7F0; --cream:#F5F1E8; --graphite:#3A3A42; --stone:#8A8578;
+  --line:rgba(31,35,71,0.12);
+  --font-display:"Cormorant Garamond", Georgia, serif;
+  --font-body:"Inter", sans-serif;
+  --font-mono:"JetBrains Mono", monospace;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; }
+body { background:#e6e3dd; font-family:var(--font-body); color:var(--navy-ink); padding:30px 20px; -webkit-font-smoothing:antialiased; }
+.page { width:210mm; min-height:297mm; margin:0 auto; background:var(--paper); position:relative; box-shadow:0 18px 50px -20px rgba(0,0,0,.25); display:flex; flex-direction:column; overflow:hidden; }
+@media print { body{background:#fff;padding:0;} .page{box-shadow:none;} }
+
+/* Band */
+.band { background: var(--navy-ink); color: var(--cream); padding: 6mm 20mm; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; border-bottom: 2px solid var(--gold); }
+.band .l { color: var(--gold); }
+.band .r { color: rgba(245,241,232,0.6); }
+
+/* Title block */
+.title { padding: 14mm 20mm 8mm; display: grid; grid-template-columns: 1fr auto; align-items: end; border-bottom: 1px solid var(--line); }
+.title .mark { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 34px; color: var(--navy); letter-spacing: -0.01em; line-height: 1; }
+.title .mark .arm { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); display: block; margin-top: 8px; font-style: normal; }
+.title .kind { text-align: right; }
+.title .kind .word { font-family: var(--font-display); font-weight: 400; font-size: 44px; color: var(--navy); letter-spacing: -0.01em; line-height: 1; }
+.title .kind .word em { font-style: italic; color: var(--gold-deep); }
+.title .kind .sub { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; color: var(--gold-deep); text-transform: uppercase; margin-top: 6px; }
+
+/* Fields */
+.fields { padding: 8mm 20mm 5mm; display: grid; grid-template-columns: 100px 1fr 100px 1fr; gap: 8px 24px; border-bottom: 1px solid var(--gold); }
+.fields .k { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-deep); padding-top: 4px; }
+.fields .v { font-size: 10pt; color: var(--graphite); padding-bottom: 8px; border-bottom: 1px dotted var(--line); }
+
+.subject { padding: 8mm 20mm 0; }
+.subject .k { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px; }
+.subject h1 { font-family: var(--font-display); font-weight: 500; font-size: 28pt; color: var(--navy); margin: 0; line-height: 1.1; letter-spacing: -0.012em; }
+.subject h1 em { font-style: italic; color: var(--gold-deep); }
+
+/* Body */
+.copy { padding: 10mm 20mm 6mm; flex: 1; }
+.copy h3 { font-family: var(--font-display); font-weight: 500; font-style: italic; font-size: 16pt; color: var(--navy); margin: 18px 0 8px; letter-spacing: -0.005em; }
+.copy h3:first-child { margin-top: 0; }
+.copy h3::before { content: "§ "; color: var(--gold-deep); font-style: normal; }
+.copy p { margin: 0 0 12px; font-size: 10.5pt; line-height: 1.7; color: var(--graphite); }
+.copy ol { padding-left: 18px; margin: 6px 0 12px; }
+.copy ol li { font-size: 10.5pt; line-height: 1.7; color: var(--graphite); padding-left: 6px; }
+.copy .callout { border-left: 2px solid var(--gold); padding: 4px 0 4px 16px; margin: 12px 0; font-family: var(--font-display); font-style: italic; font-size: 13pt; color: var(--navy); line-height: 1.45; }
+
+.recap { margin: 8mm 20mm 0; padding: 8mm 10mm; background: var(--cream); border-top: 2px solid var(--gold); display: grid; grid-template-columns: auto 1fr; gap: 14px 24px; align-items: baseline; }
+.recap .label { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); }
+.recap .line { font-size: 10pt; color: var(--graphite); line-height: 1.5; }
+
+.foot { margin-top: auto; padding: 6mm 20mm 8mm; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--stone); border-top: 1px solid var(--line); }
+.foot .g { color: var(--gold-deep); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="band">
+    <span class="l">§ Internal memorandum · Capital desk</span>
+    <span class="r">Confidential · Do not circulate externally</span>
+  </div>
+
+  <div class="title">
+    <div class="mark">Lionsbridge<span class="arm">Investments · London</span></div>
+    <div class="kind">
+      <div class="word">Memo<em>randum</em></div>
+      <div class="sub">Ref. LBI/MEM/[YY]/[NNN]</div>
+    </div>
+  </div>
+
+  <div class="fields">
+    <div class="k">To</div><div class="v">[Recipient · IC / Principal]</div>
+    <div class="k">Date</div><div class="v">[DD Month MMXXVI]</div>
+    <div class="k">From</div><div class="v">[Author · Role]</div>
+    <div class="k">Project</div><div class="v">[Project code / name]</div>
+    <div class="k">CC</div><div class="v">[Distribution list]</div>
+    <div class="k">Decision</div><div class="v">[Required by · date]</div>
+  </div>
+
+  <div class="subject">
+    <div class="k">§ Subject</div>
+    <h1>[Subject headline — <em>italicised qualifier</em>.]</h1>
+  </div>
+
+  <div class="copy">
+    <h3>Summary</h3>
+    <p>[One-paragraph executive summary. State the ask, the recommendation, and the conditions under which it stands.]</p>
+
+    <h3>Position</h3>
+    <p>[Current standing of the matter — deal stage, capital deployed, commitments outstanding, counterparty posture.]</p>
+    <div class="callout">[Pull-quote or key figure — set apart from the body for board-level readers scanning the memo.]</div>
+
+    <h3>Recommendation</h3>
+    <ol>
+      <li>[Primary recommendation — specific, time-bound, and owned by a named principal.]</li>
+      <li>[Secondary recommendation or contingency.]</li>
+      <li>[Escalation path if the above is not actionable.]</li>
+    </ol>
+
+    <h3>Risks &amp; mitigants</h3>
+    <p>[Material risks known at time of writing, each paired with a mitigant. Do not bury the downside.]</p>
+  </div>
+
+  <div class="recap">
+    <div class="label">§ Decision required</div><div class="line">[Yes / No · specific resolution text]</div>
+    <div class="label">§ By</div><div class="line">[Name · role · date]</div>
+    <div class="label">§ Authority</div><div class="line">[IC · Board · Principal]</div>
+  </div>
+
+  <div class="foot">
+    <span>Ref. LBI/MEM/[YY]/[NNN] · Rev. 0</span>
+    <span class="g">Lionsbridge Investments · Capital desk · Mayfair</span>
+    <span>Page 1 of 1</span>
+  </div>
+</div>
+</body>
+</html>
